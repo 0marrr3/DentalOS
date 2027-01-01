@@ -28,4 +28,3 @@ $('toggleauth').onclick=()=>setAuthMode(authMode==='signup'?'signin':'signup');$
 $('askai').onclick=async()=>{const question=$('studyquestion').value.trim(),excerpt=$('studyexcerpt').value.trim();if(!question){$('aianswer').textContent='Enter a question first.';return}if(!supabaseClient||!currentUser){$('aianswer').textContent='Sign in and connect your DentalOS backend to use the AI assistant.';return}$('askai').disabled=true;$('aianswer').textContent='Thinking…';try{const {data,error}=await supabaseClient.functions.invoke('dentalos-tutor',{body:{question,source_excerpt:excerpt}});if(error)throw error;$('aianswer').textContent=data?.answer||'No answer returned.'}catch(e){$('aianswer').textContent='AI service is not configured yet. Deploy the dentalos-tutor Edge Function and add your AI provider key. '+(e.message||'')}finally{$('askai').disabled=false}};
 const oldExport=exportFile; // retained JSON backup
 initCloud();
-
