@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Plain HTML/CSS/JS with no dependencies and no build step:
+# index.html sits at the repository root, so the root is published as it is.
+[build]
+  publish = "."
