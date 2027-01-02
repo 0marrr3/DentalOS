@@ -1,78 +1,12 @@
-// Interactive 3D teeth. Each tooth is a list of measurements (TEETH below) that one WebGL shader turns
-// into a solid, so there are no model files or 3D library to download and it works offline.
+// Interactive 3D teeth. Each tooth is a list of measurements that one WebGL shader turns into a solid, so there
+// are no model files or 3D library. Part of Student Plus: the measurements (netlify/lab/teeth.ts) come from
+// /api/lab through plus.js, which also shows the locked page.
 // Model space: 1 unit = 1 cm, y = 0 at the neck, +y towards the biting edge, +x mesial, +z facial.
 window.Teeth = (() => {
   const $ = id => document.getElementById(id)
 
   // ---------- teeth ----------
-  // X, F, L: half-width, facial depth and lingual depth of the crown at 0, 1/3, 2/3 and all of its height.
-  // cusps: [x, z, height, slope]. roots: [from x, from z, tip x, tip z, half-width, half-depth, length].
-  // In a tooth with several roots the first "root" is the shared trunk. cut: where the section opens.
-  const TEETH = [
-    { id: '11', arch: 'upper', name: 'Central incisor', size: [10.5, 13, 8.5, 7], H: 1.05, n: 2.5, ridge: 0, cut: 0, enamel: .09,
-      X: [.35, .395, .43, .4], F: [.3, .35, .26, .11], L: [.3, .24, .09, .08],
-      cusps: [[.27, .02, 1.05, .1], [-.2, .02, 1.03, .2]], roots: [[0, 0, -.04, -.02, .34, .3, 1.3]],
-      about: 'The widest front tooth, with a nearly straight biting edge for cutting. It has one cone-shaped root and usually one canal.',
-      marks: [['Mesioincisal angle', 'The sharper of the two corners. The distoincisal angle is more rounded, which helps tell left from right.', [.36, .03, 1]],
-        ['Distoincisal angle', 'The more rounded corner of the biting edge, facing away from the midline.', [-.36, .03, .98]],
-        ['Cingulum', 'The bulge on the palatal surface near the neck. Above it lies the shallow lingual fossa.', [0, -.27, .22]]] },
-    { id: '13', arch: 'upper', name: 'Canine', size: [10, 17, 7.5, 8], H: 1, n: 2.1, ridge: 0, cut: 0, enamel: .1,
-      X: [.28, .36, .37, .22], F: [.35, .42, .31, .1], L: [.35, .36, .17, .07],
-      cusps: [[.03, .03, 1, .7]], roots: [[0, 0, -.07, 0, .28, .35, 1.7]],
-      about: 'The longest tooth in the mouth. Its single long root anchors it firmly for tearing and for guiding the jaw.',
-      marks: [['Cusp tip', 'One pointed cusp. The mesial slope is usually shorter than the distal slope.', [.03, .03, .98]],
-        ['Cingulum', 'A large palatal bulge near the neck, often joined to the cusp by a lingual ridge.', [0, -.36, .25]]] },
-    { id: '14', arch: 'upper', name: 'First premolar', size: [8.5, 14, 7, 9], H: .85, n: 2.3, ridge: .6, cut: .23, enamel: .12,
-      X: [.25, .33, .345, .28], F: [.4, .46, .41, .25], L: [.4, .45, .41, .24],
-      cusps: [[-.02, .23, .85, .75], [.03, -.22, .76, .75]], roots: [[0, 0, 0, 0, .25, .4, .85], [0, .2, -.05, .25, .17, .17, 1.4], [0, -.2, -.05, -.24, .17, .16, 1.35]],
-      about: 'Two cusps, with the buccal one taller. It is the premolar most likely to have two roots, one buccal and one palatal.',
-      marks: [['Buccal cusp', 'The taller and sharper cusp, on the cheek side.', [-.02, .23, .83]],
-        ['Palatal cusp', 'Slightly shorter than the buccal cusp and set a little towards the mesial.', [.03, -.22, .74]],
-        ['Buccal root', 'One of two roots in most upper first premolars.', [0, .2, -.75], [-.05, .25, -1.4]],
-        ['Palatal root', 'The second root. Each root normally has its own canal.', [0, -.2, -.75], [-.05, -.24, -1.35]]] },
-    { id: '16', arch: 'upper', name: 'First molar', size: [7.5, 13, 10, 11], H: .75, n: 2.8, ridge: .54, cut: .28, enamel: .13,
-      X: [.4, .5, .51, .42], F: [.48, .56, .52, .4], L: [.48, .56, .53, .4],
-      cusps: [[.23, .28, .73, .75], [-.22, .26, .69, .75], [.18, -.23, .75, .65], [-.27, -.29, .62, .8]],
-      roots: [[0, 0, 0, 0, .4, .48, .72], [.2, .26, .25, .33, .16, .2, 1.2], [-.2, .26, -.32, .3, .15, .17, 1.15], [0, -.26, 0, -.55, .21, .17, 1.3]],
-      about: 'Four main cusps and three roots, two buccal and one palatal. Many also carry a small extra cusp of Carabelli on the palatal side, which this model leaves out.',
-      marks: [['Mesiobuccal cusp', 'The front cusp on the cheek side. It is the upper landmark in Angle’s molar classification.', [.23, .28, .72]],
-        ['Distobuccal cusp', 'The rear cusp on the cheek side.', [-.22, .26, .68]],
-        ['Mesiopalatal cusp', 'The largest cusp of this tooth.', [.18, -.23, .74]],
-        ['Distopalatal cusp', 'The smallest of the four main cusps.', [-.27, -.29, .61]],
-        ['Mesiobuccal root', 'Often has a second canal (MB2), which is easy to miss. This model draws one canal per root.', [.21, .27, -.6], [.25, .33, -1.2]],
-        ['Distobuccal root', 'Usually the smallest of the three roots, with one canal.', [-.22, .27, -.6], [-.32, .3, -1.15]],
-        ['Palatal root', 'The longest root, spreading towards the palate.', [0, -.36, -.6], [0, -.55, -1.3]]] },
-    { id: '41', arch: 'lower', name: 'Central incisor', size: [9, 12.5, 5, 6], H: .9, n: 2.5, ridge: 0, cut: 0, enamel: .07,
-      X: [.175, .215, .25, .25], F: [.27, .27, .18, .09], L: [.27, .23, .1, .07],
-      cusps: [[.16, .01, .9, .05], [-.16, .01, .9, .05]], roots: [[0, 0, -.03, 0, .175, .28, 1.25]],
-      about: 'The smallest permanent tooth, narrow and almost symmetrical. Its root is flattened from side to side.',
-      marks: [['Incisal edge', 'Straight, and at right angles to the long axis of the tooth.', [-.16, .01, .89], [.16, .01, .89], .1],
-        ['Cingulum', 'Small and smooth compared with the upper incisors.', [0, -.26, .18]]] },
-    { id: '43', arch: 'lower', name: 'Canine', size: [11, 16, 7, 7.5], H: 1.1, n: 2.1, ridge: 0, cut: 0, enamel: .09,
-      X: [.275, .335, .345, .21], F: [.35, .39, .27, .09], L: [.35, .31, .13, .06],
-      cusps: [[.05, .02, 1.1, .6]], roots: [[0, 0, -.07, 0, .275, .35, 1.6]],
-      about: 'Narrower than the upper canine, with a crown that is as long or longer. Usually one root, though two do occur.',
-      marks: [['Cusp tip', 'A single cusp, less sharp than on the upper canine.', [.05, .02, 1.08]],
-        ['Cingulum', 'Less developed than on the upper canine, so the lingual surface looks flatter.', [0, -.33, .22]]] },
-    { id: '44', arch: 'lower', name: 'First premolar', size: [8.5, 14, 7, 7.5], H: .85, n: 2.2, ridge: .52, cut: 0, enamel: .11,
-      X: [.25, .33, .345, .25], F: [.33, .4, .33, .18], L: [.33, .37, .37, .26],
-      cusps: [[0, .09, .85, .8], [.02, -.26, .57, .7]], roots: [[0, 0, -.06, 0, .25, .33, 1.4]],
-      about: 'A tall buccal cusp and a very small lingual cusp, so it looks part canine and part premolar. Usually one root.',
-      marks: [['Buccal cusp', 'Large and pointed, and the only cusp that meets the upper teeth.', [0, .09, .83]],
-        ['Lingual cusp', 'Small and usually out of contact with the upper teeth.', [.02, -.27, .56]]] },
-    { id: '46', arch: 'lower', name: 'First molar', size: [7.5, 14, 11, 10.5], H: .75, n: 2.8, ridge: .54, cut: 0, enamel: .13,
-      X: [.45, .54, .555, .47], F: [.45, .53, .47, .34], L: [.45, .5, .49, .39],
-      cusps: [[.3, .2, .7, .75], [-.06, .22, .69, .75], [-.37, .09, .63, .8], [.26, -.24, .75, .75], [-.2, -.24, .73, .75]],
-      roots: [[0, 0, 0, 0, .45, .45, .62], [.25, 0, .22, 0, .17, .35, 1.4], [-.25, 0, -.35, 0, .17, .31, 1.3]],
-      about: 'Usually the first permanent molar to appear, at about six years. It has five cusps and two roots.',
-      marks: [['Mesiobuccal cusp', 'The largest of the three buccal cusps. The mesiobuccal groove lies just behind it.', [.3, .2, .69]],
-        ['Distobuccal cusp', 'The middle cusp on the cheek side.', [-.06, .22, .68]],
-        ['Distal cusp', 'The smallest, fifth cusp.', [-.38, .09, .61]],
-        ['Mesiolingual cusp', 'The tallest cusp, on the tongue side.', [.26, -.24, .74]],
-        ['Distolingual cusp', 'The rear cusp on the tongue side.', [-.2, -.24, .72]],
-        ['Mesial root', 'Broad and usually holding two canals. This model draws one canal per root.', [.25, 0, -.55], [.22, 0, -1.4]],
-        ['Distal root', 'Straighter and rounder than the mesial root, most often with one canal.', [-.27, 0, -.55], [-.35, 0, -1.3]]] }
-  ]
+  let TEETH = [] // from the server, once it has checked the plan; see start()
   const TISSUES = [
     { id: 1, name: 'Enamel', color: '#f3eee0', text: 'The hardest tissue in the body, covering the crown. It is thickest over the cusps, thins to the neck, and cannot regrow.' },
     { id: 2, name: 'Dentine', color: '#e3bf7f', text: 'The bulk of the tooth. Tiny tubules run through it towards the pulp, which is why exposed dentine is sensitive.', inside: true },
@@ -149,7 +83,7 @@ void main(){
   const VIEWS = { facial: [0, .12], lingual: [Math.PI, .12], mesial: [Math.PI / 2, .12], distal: [-Math.PI / 2, .12], biting: [0, 1.5] }
   const START = [-.5, .22], MAX_PITCH = 1.5, NEAR = 3.4, HOME = 6, FAR = 9, FIRST = .62, LAST = -.4
   let gl, at, buffer, canvas, ready = false, failed = false, shown = false
-  let tooth = TEETH[3], pick = null, yaw = START[0], pitch = START[1], dist = HOME, cut = 0, goal = null
+  let tooth = null, pick = null, yaw = START[0], pitch = START[1], dist = HOME, cut = 0, goal = null
   let frame = 0, settle = 0, quality = 1, last = 0
   const still = matchMedia('(prefers-reduced-motion: reduce)')
   const facing = () => tooth.arch === 'upper' ? 'Palatal' : 'Lingual'
@@ -197,14 +131,14 @@ void main(){
   const fine = () => Math.min(devicePixelRatio || 1, 2)
   // Draws only when something changes: lighter while moving, sharp once it stops.
   function redraw() {
-    if (!shown || !ready) return
+    if (!shown || !ready || !tooth) return
     clearTimeout(settle)
     settle = setTimeout(() => { last = 0; if (shown && ready) draw(fine()) }, 160)
     if (!frame) frame = requestAnimationFrame(tick)
   }
   function tick(now) {
     frame = 0
-    if (!shown || !ready) return
+    if (!shown || !ready || !tooth) return
     if (last && now - last < 400) quality = Math.min(1, Math.max(.35, quality * (now - last > 45 ? .85 : now - last < 22 ? 1.04 : 1)))
     last = now
     if (goal) {
@@ -316,12 +250,16 @@ void main(){
   }
   // Marks are written [name, note, from, to?, reach?] with points as [x, z, height] like the cusps.
   // Put them in the shader's [x, y, z] order and fill in what was left out.
-  for (const t of TEETH) t.marks = t.marks.map(([name, note, a, b, reach]) => [name, note, ...[a, b || a].map(([x, z, y]) => [x, y, z]), reach || (b ? .27 : .15)])
+  const prepare = teeth => teeth.map(t => ({ ...t, marks: t.marks.map(([name, note, a, b, reach]) => [name, note, ...[a, b || a].map(([x, z, y]) => [x, y, z]), reach || (b ? .27 : .15)]) }))
 
   return {
+    /** The server has checked the plan and sent the content. */
+    start(content) { TEETH = prepare(content.teeth); tooth = TEETH[3]; pick = null; if (canvas) open(tooth); this.onPage(shown ? 'teeth' : '') },
+    /** Signed out, or no longer on Student Plus: forget the content. */
+    stop() { TEETH = []; tooth = null; pick = null; goal = null; clearTimeout(settle); cancelAnimationFrame(frame); frame = 0 },
     onPage(p) {
       shown = p === 'teeth'
-      if (!shown) return
+      if (!shown || !tooth) return
       if (!canvas) { canvas = $('toothcanvas'); ready = start(); failed = !ready; bind(); render(); $('toothstage').classList.toggle('flat', failed); $('toothnogl').hidden = !failed }
       redraw()
     }

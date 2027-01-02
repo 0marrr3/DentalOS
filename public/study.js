@@ -530,7 +530,7 @@ window.Study = (() => {
     const e = st.ent
     if (!e) { $('aiusage').innerHTML = st.entError ? errorBox(st.entError, 'plan-refresh') : skeleton; return }
     const meter = (l, n, max) => `<div class="meta2">${l}: ${n} of ${max}</div><div class="meter"><i style="transform:scaleX(${Math.min(1, n / max)})"></i></div>`
-    $('aiusage').innerHTML = `${st.entError ? errorBox(st.entError, 'plan-refresh') : ''}${e.premium ? `<div class="panel"><h2>AI requests</h2>${meter('Last 24 hours', e.usage.usedDay, e.usage.dayLimit)}${meter('Last 30 days', e.usage.usedMonth, e.usage.monthLimit)}</div>` : '<div class="panel"><h2>AI tools are locked</h2><p>The AI tutor, notes, flashcard and quiz generators unlock with an active Student Plus plan. Everything you have saved stays available.</p></div>'}${e.aiConfigured ? '' : '<div class="note warn">The AI service is not set up on this site, so AI requests will fail until it is.</div>'}`
+    $('aiusage').innerHTML = `${st.entError ? errorBox(st.entError, 'plan-refresh') : ''}${e.premium ? `<div class="panel"><h2>AI requests</h2>${meter('Last 24 hours', e.usage.usedDay, e.usage.dayLimit)}${meter('Last 30 days', e.usage.usedMonth, e.usage.monthLimit)}</div>` : '<div class="panel"><h2>Student Plus features are locked</h2><p>3D teeth, the Anatomy Lab, the AI tutor and the notes, flashcard and quiz generators unlock with an active Student Plus plan. Everything you have saved stays available.</p></div>'}${e.aiConfigured ? '' : '<div class="note warn">The AI service is not set up on this site, so AI requests will fail until it is.</div>'}`
   }
 
   // ---------- pages ----------

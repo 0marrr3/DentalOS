@@ -2,10 +2,12 @@
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { TOPICS as CONTENT } from '../../netlify/lab/anatomy.ts'
 
 const read = (f: string) => readFileSync(f, 'utf8')
 const win: any = {}
 new Function('window', read('public/anatomy.js'))(win)
+win.Anatomy.start(JSON.parse(JSON.stringify({ topics: CONTENT }))) // as it arrives from /api/lab/anatomy
 const { TOPICS, NEXT, SOURCES, matches, options, score, layout } = win.Anatomy
 const views: any[] = TOPICS.flatMap((t: any) => t.views), view = (key: string) => views.find(v => v.key === key), pin = (key: string, name: string) => {
   const p = view(key).pins.find((p: any) => p.name === name); assert.ok(p, `${name} on ${key}`); return p
@@ -42,7 +44,7 @@ test('markers are numbered once each, named once each, inside the plate and have
     assert.deepEqual(v.pins.map((p: any) => p.n), v.pins.map((_: any, i: number) => i + 1), v.key)
     assert.equal(new Set(v.pins.map((p: any) => p.id)).size, v.pins.length, v.key)
     for (const p of v.pins) { assert.ok(p.x > 0 && p.x < v.w && p.y > 0 && p.y < v.h, `${v.key} ${p.name}`); assert.ok(p.note.length > 15) }
-    assert.ok(existsSync(`public/anatomy/${v.img}.webp`)); assert.ok(read('public/sw.js').includes(`'./anatomy/${v.img}.webp'`), v.img); assert.match(v.source, /Sobotta/)
+    assert.ok(existsSync(`netlify/lab/plates/${v.img}.webp`), v.img); assert.match(v.source, /Sobotta/)
     // Text shown or read out in Practice must not name anything on the plate.
     for (const p of v.pins) for (const text of [v.alt, v.hint, v.schematic || '']) assert.ok(!text.toLowerCase().includes(p.name.toLowerCase()), `${v.key} gives away ${p.name}`)
   }
@@ -124,6 +126,6 @@ test('the lab is reached from the menu, home and the Anatomy course, and opens o
   assert.equal(app.match(/window\.Anatomy\?\.onSession\(\)/g)!.length, 2, 'progress follows the signed-in account')
   assert.match(read('public/study.js'), /\$\('anatomylink'\)\.hidden = st\.course === 'DSA'/)
   assert.deepEqual(TOPICS.map((t: any) => t.id), ['skull', 'mandible', 'face', 'muscles', 'arteries', 'veins']); assert.deepEqual(NEXT.map(([n]: string[]) => n), ['Cranial nerves']); for (const [, , url] of SOURCES) assert.match(url, /^https:\/\/archive\.org\/details\//)
-  // Free like notes and 3D teeth, and nothing leaves the browser.
-  assert.doesNotMatch(read('public/anatomy.js'), /supabase|fetch\(|premium|entitlement|Billing/i)
+  // Answers never leave the browser.
+  assert.doesNotMatch(read('public/anatomy.js'), /supabase|fetch\(/i)
 })
