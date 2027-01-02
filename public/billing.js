@@ -34,7 +34,7 @@ window.Billing = (() => {
     const body = $('planbody');
     if (!on()) {
       body.innerHTML = window.Study?.hasPlus()
-        ? '<div class="plancard"><h2>Student Plus is active</h2><p>The AI study tools are unlocked on your account.</p></div>'
+        ? '<div class="plancard"><h2>Student Plus is active</h2><p>The AI study tools, 3D teeth and the Anatomy Lab are unlocked on your account.</p></div>'
         : `<div class="plancard"><h2>Student Plus is not open yet</h2><p>Payments are not set up on DentalOS, so there is nothing to buy and nothing will be charged. Everything on the free plan works as normal.</p></div>
           <div class="planprices">${PLANS.map(([, name, price, per]) => `<article class="plancard"><h2>${name}</h2><p class="planprice"><strong>${price}</strong> ${per}</p><p>Planned price</p></article>`).join('')}</div>`;
       return;
@@ -46,7 +46,7 @@ window.Billing = (() => {
     }
     if (preview) {
       const has = status.premium;
-      body.innerHTML = `${note}<div class="plancard"><h2>${has ? 'Student Plus is active' : 'Free plan'}</h2><p>${has ? 'The AI study tools are unlocked on your account. Manage or cancel your plan on the live site.' : TEXT.none()[1]}</p>${has ? `<div class="planactions"><a class="outline" href="${LIVE}/#plan">Manage on the live site</a></div>` : ''}</div>
+      body.innerHTML = `${note}<div class="plancard"><h2>${has ? 'Student Plus is active' : 'Free plan'}</h2><p>${has ? 'The AI study tools, 3D teeth and the Anatomy Lab are unlocked on your account. Manage or cancel your plan on the live site.' : TEXT.none()[1]}</p>${has ? `<div class="planactions"><a class="outline" href="${LIVE}/#plan">Manage on the live site</a></div>` : ''}</div>
         ${has ? '' : `<div class="planprices">${PLANS.map(([, name, price, per]) => `<article class="plancard"><h2>${name}</h2><p class="planprice"><strong>${price}</strong> ${per}</p><a class="primary" href="${LIVE}/#plan">Subscribe on the live site</a></article>`).join('')}</div>`}
         <p class="planmeta">This is a preview of DentalOS. Plans are bought and managed on the live site.</p>`;
       return;

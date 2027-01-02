@@ -42,7 +42,8 @@ export function handle(fn: (req: Request) => Promise<unknown>) {
   return async (req: Request): Promise<Response> => {
     const headers = { 'Cache-Control': 'private, no-store' }
     try {
-      return Response.json(await fn(req), { headers })
+      const out = await fn(req)
+      return out instanceof Response ? out : Response.json(out, { headers })
     } catch (e) {
       if (e instanceof HttpError) return Response.json({ error: e.message, code: e.code, ...e.extra }, { status: e.status, headers })
       console.error('Unhandled error', e instanceof Error ? e.message : 'unknown')

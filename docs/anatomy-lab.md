@@ -1,8 +1,10 @@
 # Anatomy Lab
 
-`public/anatomy.js` holds the plates, pins, notes, scoring and page. It needs no server, account data or plan check:
-any signed-in student can use it, like notes and 3D teeth. Practice progress is kept in `sessionStorage`, per
-account, and is gone when the tab closes.
+The lab is part of Student Plus, like 3D teeth. `netlify/lab/` holds the pins, notes and plates. `/api/lab` sends them
+only after checking the plan, so nothing from that folder may be copied into `public/`. `public/plus.js` asks for them
+and shows the locked page; `public/anatomy.js` holds the scoring and the page. The content is never stored on the
+device, so the lab needs a connection to open. Practice progress is kept in `sessionStorage`, per account, and is gone
+when the tab closes.
 
 ## Plates
 
@@ -52,4 +54,4 @@ The colour plates were retouched where lettering sat on the drawing, so small sm
 
 Pin positions are pixels on the plate. Check any change against the labelled figure, not memory. The tests check that
 pins are unique, inside the drawing and on the right landmarks relative to each other. They cannot check anatomy.
-New plates also go in `PLATES` in `public/sw.js`.
+New plates go in `netlify/lab/plates/`.

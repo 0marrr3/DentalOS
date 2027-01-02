@@ -6,13 +6,17 @@
   directory = "netlify/functions"
   node_bundler = "esbuild"
 
+# Anatomy Lab pictures are for Student Plus, so they travel with the function that checks the plan.
+[functions."lab"]
+  included_files = ["netlify/lab/plates/*.webp"]
+
 # The Supabase address in connect-src must match public/config.js. frame-src and frame-ancestors
 # let Netlify's preview toolbar and dashboard show the site.
 [[headers]]
   for = "/*"
   [headers.values]
     X-Content-Type-Options = "nosniff"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://znbwzhycrkqhctpbexff.supabase.co; frame-src https://app.netlify.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://*.netlify.com"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://znbwzhycrkqhctpbexff.supabase.co; frame-src https://app.netlify.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://*.netlify.com"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
 
