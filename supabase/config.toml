@@ -1,0 +1,17 @@
+project_id = "znbwzhycrkqhctpbexff"
+
+[functions.square-create-checkout]
+verify_jwt = true
+
+[functions.square-cancel-subscription]
+verify_jwt = true
+
+[functions.billing-status]
+verify_jwt = true
+
+[functions.square-setup-plans]
+verify_jwt = true
+
+# Square cannot send a Supabase token. This function checks Square's HMAC signature instead.
+[functions.square-webhook]
+verify_jwt = false

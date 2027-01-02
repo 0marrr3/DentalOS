@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123b42"><meta name="description" content="DentalOS — your dental learning and clinical development companion">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="stylesheet" href="styles.css">
+<link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><title>DentalOS — Dental student workspace</title></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+<symbol id="i-log" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></symbol>
+<symbol id="i-notes" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></symbol>
+<symbol id="i-cards" viewBox="0 0 24 24"><path d="M4 8h12v12H4zM8 8V4h12v12h-4"/></symbol>
+<symbol id="i-quiz" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 9l1.500 1.500L12.500 8M8.500 15l1.500 1.500 2.500-2.500M15 9.500h1M15 15.500h1"/></symbol>
+<symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l2 6.5L20.5 12 14 14.5 12 21l-2-6.5L3.5 12 10 9.5z"/></symbol>
+<symbol id="i-progress" viewBox="0 0 24 24"><path d="M5 20v-7M12 20V5M19 20v-11"/></symbol>
+<symbol id="i-plan" viewBox="0 0 24 24"><path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.500 7.5 5.5"/></symbol></defs></svg>
+<div class="shell">
+<aside class="sidebar" id="sidebar"><a class="brand" href="#home"><b>D</b><span><strong>DentalOS</strong><small>STUDENT WORKSPACE</small></span></a>
+<p class="navlabel">WORKSPACE</p><nav>
+<a class="nav" href="#home" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Overview</a>
+<a class="nav" href="#learning" data-page="learning"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg>Study notes</a>
+<a class="nav" href="#cards" data-page="cards"><svg class="ico" aria-hidden="true"><use href="#i-cards"/></svg>Flashcards</a>
+<a class="nav" href="#quizzes" data-page="quizzes"><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg>Quizzes</a>
+<a class="nav" href="#assistant" data-page="assistant"><svg class="ico" aria-hidden="true"><use href="#i-ai"/></svg>AI tutor</a>
+<a class="nav" href="#logbook" data-page="logbook"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>Clinical logbook</a>
+<a class="nav" href="#progress" data-page="progress"><svg class="ico" aria-hidden="true"><use href="#i-progress"/></svg>My progress</a>
+<a class="nav" href="#plan" data-page="plan"><svg class="ico" aria-hidden="true"><use href="#i-plan"/></svg>Plan &amp; account</a></nav>
+<div class="sidebottom"><a class="founderlink" href="founder">Meet the founder</a><div class="privacy"><b>Your records stay yours</b><p>Notes, files, cards and logbook entries are visible only to your account.</p></div><div class="user"><i>D</i><span><b id="useremail">Dental student</b><small>Personal workspace</small></span></div></div></aside>
+<main><header><button id="menu" class="menubtn" aria-label="Open menu">☰</button><div class="crumb">Workspace <span>/</span> <b id="crumb">Overview</b></div><div class="right"><small id="syncstatus">● Saved on this device</small><button class="primary small" id="quickAdd">+ New entry</button></div></header>
+<section class="page active" id="page-home"><div class="welcome"><div><label>YOUR DENTAL JOURNEY</label><h1>Good to see you.</h1><p>Build your clinical confidence, one experience at a time.</p></div><time id="today"></time></div>
+<div class="hero"><div><label>YOUR CLINICAL PORTFOLIO</label><h2>Every experience<br>is progress.</h2><p>Capture what you observe, practise and learn. Turn everyday clinical experiences into meaningful growth.</p><button class="light" id="heroAdd">+ Add a clinical experience</button></div><div class="heroart"><div class="orb"></div><div class="tooth">✧</div><small>LEARN · REFLECT · GROW</small></div></div>
+<div id="homestudy"></div>
+<div class="sectionhead"><div><h2>Your overview</h2><p>A snapshot of your clinical development.</p></div><a href="#logbook" class="gotolog">View logbook →</a></div>
+<div class="stats"><article><i>▤</i><strong id="count">0</strong><b>Experiences recorded</b><small>Your clinical journey so far</small></article><article><i>◷</i><strong id="hours">0</strong><b>Hours reflected</b><small>Based on your entries</small></article><article><i>✳</i><strong id="cats">0</strong><b>Experience categories</b><small>Different areas explored</small></article></div>
+<div class="sectionhead"><div><h2>Recent experiences</h2><p>Your latest clinical reflections.</p></div><a href="#logbook" class="gotolog">See all →</a></div><div id="recent"></div>
+<div class="warning">ⓘ &nbsp; <span><b>Protect patient privacy.</b> Never enter patient names, dates of birth, record numbers, identifiable images or other identifying details. Follow your university and placement site's policies.</span></div></section>
+<section class="page" id="page-logbook"><div class="pagetitle"><div><label>YOUR CLINICAL PORTFOLIO</label><h1>Clinical logbook</h1><p>Record experiences, reflect on your learning and set goals.</p></div><button class="primary" id="add">+ New entry</button></div>
+<div class="toolbar"><input id="search" type="search" aria-label="Search your logbook" placeholder="⌕  Search experiences, skills or reflections…"><select id="filter" aria-label="Category"><option value="all">All categories</option><option>Observation</option><option>Simulation / pre-clinical</option><option>Clinical assistance</option><option>Patient communication</option><option>Procedure practice</option><option>Professional development</option><option>Other</option></select><button class="outline" id="export">↓ Export</button></div><p id="summary" class="summary">0 experiences recorded</p><div id="entries"></div></section>
+<section class="page" id="page-learning"><div class="pagetitle"><div><label>YOUR LEARNING LIBRARY</label><h1>Study notes</h1><p>Your Physiology and Anatomy notes, and the lectures behind them.</p></div></div>
+<div class="duo"><button class="primary" data-act="note-generate">Generate with AI</button><button class="outline" data-act="note-new">Write a note</button></div>
+<div class="seg" role="group" aria-label="Library"><button data-act="lib-tab" data-v="notes">Notes</button><button data-act="lib-tab" data-v="sources">Resources</button></div>
+<input id="libsearch" class="searchbox" type="search" placeholder="Search" aria-label="Search your library" autocomplete="off">
+<div class="chips" role="group" aria-label="Course"><button data-act="lib-course" data-v="all">All</button><button data-act="lib-course" data-v="DSA">Physiology</button><button data-act="lib-course" data-v="DSB">Anatomy</button></div>
+<div id="library" aria-live="polite"></div></section>
+<section class="page" id="page-cards"><div class="pagetitle"><div><label>ACTIVE RECALL</label><h1>Flashcards</h1><p>Review what is due, or build a deck from your own material.</p></div></div><div class="seg phoneonly" role="group" aria-label="Practise"><button data-act="go-cards" aria-pressed="true">Flashcards</button><button data-act="go-quizzes" aria-pressed="false">Quizzes</button></div><div id="cardsbody" aria-live="polite"></div></section>
+<section class="page" id="page-quizzes"><div class="pagetitle"><div><label>TEST YOURSELF</label><h1>Quizzes</h1><p>Multiple choice and short answers, made from your own material.</p></div></div><div class="seg phoneonly" role="group" aria-label="Practise"><button data-act="go-cards" aria-pressed="false">Flashcards</button><button data-act="go-quizzes" aria-pressed="true">Quizzes</button></div><div id="quizbody" aria-live="polite"></div></section>
+<section class="page" id="page-assistant"><div class="pagetitle"><div><label>AI STUDY ASSISTANT</label><h1>AI tutor</h1><p>Every answer shows what came from your resources and what is general knowledge.</p></div></div><div id="thread" aria-live="polite"></div><form id="askform" class="askbox"></form><small class="studyfoot">For study support only, not diagnosis or clinical decisions. Never enter patient details.</small></section>
+<section class="page" id="page-progress"><div class="pagetitle"><div><label>YOUR ACTIVITY</label><h1>My progress</h1><p>Counts from your own reviews, notes and logbook.</p></div></div><div id="progressbody"></div></section>
+<section class="page" id="page-plan"><div class="pagetitle"><div><label>STUDENT PLUS</label><h1>Plan &amp; account</h1><p>Notes, resources, flashcard review and the logbook are free. Student Plus adds the AI tools.</p></div></div><div id="planbody" aria-live="polite"></div><div id="aiusage" aria-live="polite"></div><div class="panel"><h2>Account</h2><p>You can sign back in on any device.</p><button class="outline" id="signout">Sign out</button></div></section>
+</main>
+<nav class="tabbar" aria-label="Main"><a href="#home" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a><a href="#learning" data-page="learning"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg><span>Notes</span></a><a href="#cards" data-page="cards" data-also="quizzes"><svg class="ico" aria-hidden="true"><use href="#i-cards"/></svg><span>Practise</span></a><a href="#assistant" data-page="assistant"><svg class="ico" aria-hidden="true"><use href="#i-ai"/></svg><span>AI tutor</span></a><a href="#logbook" data-page="logbook"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg><span>Logbook</span></a></nav></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle" hidden><div class="sheethead"><button class="x" data-act="sheet-close" aria-label="Close">×</button><h2 id="sheettitle" tabindex="-1"></h2></div><div class="sheetscroll"><div id="sheetbody"></div><div id="sheetbusy" role="status"><b id="busytext"></b><p>You can keep this open; nothing is saved until you choose to.</p><div class="skel"></div><div class="skel"></div><div class="skel short"></div><button class="outline" data-act="sheet-cancel">Cancel</button></div></div><div id="sheeterror" role="alert"></div><div class="sheetfoot" id="sheetfoot"></div></div>
+<div class="backdrop" id="modal"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modaltitle"><div class="dialoghead"><div><label>PERSONAL CLINICAL PORTFOLIO</label><h2 id="modaltitle">New experience</h2><p>Capture the details while they're fresh.</p></div><button id="close" class="x" aria-label="Close">×</button></div>
+<form id="form"><input type="hidden" id="id">
+<div class="formgrid">
+<label class="full">Experience title <em>*</em><input id="title" required maxlength="100" placeholder="e.g. Observed a comprehensive oral examination"></label>
+<label>Date <em>*</em><input id="date" type="date" required></label><label>Duration (hours)<input id="duration" type="number" min="0" max="24" step=".25" placeholder="e.g. 1.5"></label>
+<label class="full">Category <em>*</em><select id="category" required><option value="">Choose a category</option><option>Observation</option><option>Simulation / pre-clinical</option><option>Clinical assistance</option><option>Patient communication</option><option>Procedure practice</option><option>Professional development</option><option>Other</option></select></label>
+<label class="full">Setting<input id="setting" maxlength="100" placeholder="e.g. University simulation clinic (no patient or clinic identifiers)"></label>
+<label class="full">What did you do or observe?<textarea id="activity" rows="3" maxlength="1500" placeholder="Describe your role and what happened. Avoid identifying patient information."></textarea></label>
+<label class="full">Skills, instruments or concepts<textarea id="skills" rows="2" maxlength="1000" placeholder="What skills or concepts were involved?"></textarea></label>
+<label class="full">Reflection — what did you learn? <em>*</em><textarea id="reflection" rows="4" required maxlength="2000" placeholder="What went well? What challenged you? What would you do differently next time?"></textarea></label>
+<label class="full">Next steps / learning goals<textarea id="goals" rows="2" maxlength="1000" placeholder="What would you like to practise or learn next?"></textarea></label></div>
+<p class="privacyhint">ⓘ Do not include patient-identifiable information. This personal logbook is not an official patient record or university sign-off system.</p>
+<div class="actions"><button type="button" id="cancel" class="ghost">Cancel</button><button type="submit" class="primary" id="save">Save experience</button></div></form></section></div><div id="toast" class="toast" role="status"></div>
+
+<div class="authscreen" id="authscreen">
+  <div class="authcard">
+    <a class="brand authbrand" href="#"><b>D</b><span><strong>DentalOS</strong><small>YOUR DENTAL STUDENT WORKSPACE</small></span></a>
+    <div class="authintro"><label>WELCOME TO DENTALOS</label><h1 id="authheading">Your workspace, wherever you are.</h1><p id="authcopy">Sign in to securely access your personal clinical portfolio and learning workspace.</p></div>
+    <form id="authform">
+      <label id="emaillabel">Email address<input id="authemail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label id="passwordlabel">Password<input id="authpassword" type="password" minlength="8" autocomplete="current-password" placeholder="At least 8 characters"></label>
+      <button class="primary" id="authsubmit" type="submit">Sign in</button>
+    </form>
+    <div class="authlinks"><button id="toggleauth" type="button">Create an account</button><button id="forgot" type="button">Forgot password?</button></div>
+    <a class="founderlink" href="founder">Meet the founder</a>
+    <p class="authnote" id="authnote" role="status">Cloud access requires your DentalOS project configuration.</p>
+  </div>
+</div>
+<script src="vendor/supabase.js"></script>
+<script src="config.js"></script>
+<script src="billing.js"></script>
+<script src="study.js"></script>
+<script src="app.js"></script></body></html>
