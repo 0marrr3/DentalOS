@@ -538,6 +538,7 @@ window.Study = (() => {
     $('libsearch').placeholder = st.tab === 'notes' ? 'Search notes, tags and text' : 'Search resources'
     document.querySelectorAll('[data-act=lib-tab]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.tab))
     document.querySelectorAll('[data-act=lib-course]').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === st.course))
+    $('anatomylink').hidden = st.course === 'DSA'
     const q = st.q.trim().toLowerCase(), hit = (x, ...f) => (st.course === 'all' || x.course === st.course) && f.join(' ').toLowerCase().includes(q)
     let html
     if (st.error) html = errorBox(st.error, 'reload')
