@@ -35,6 +35,7 @@ netlify dev            # the app, with real AI through Netlify AI Gateway
 - The browser gets only the Supabase publishable key. AI and Square keys stay on the server.
 - Row level security limits every student to their own rows and files.
 - Everything in `public/` can be opened by anyone. Keep Student Plus content in `netlify/lab/`.
+- Keep `public/googlebea5687d77f6959a.html`. Google Search Console rechecks it to confirm who owns the site.
 - When you change a file in `public/`, raise the cache version in `public/sw.js`.
 - `public/vendor/supabase.js` is a copy of the library in `package-lock.json`. After upgrading, copy it again;
   a test fails if the two differ.
