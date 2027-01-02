@@ -18,7 +18,19 @@ test('every required structure is on a view where it can be seen', () => {
     'skull/orbit': ['Superior orbital fissure'],
     'mandible/lateral': ['Mental foramen', 'Mandibular notch', 'Coronoid process', 'Head of mandible (condyle)', 'Ramus', 'Body', 'Angle', 'Alveolar process'],
     'mandible/medial': ['Mandibular foramen', 'Mylohyoid line', 'Genial tubercles', 'Condylar process'],
-    'mandible/canal': ['Mandibular canal']
+    'mandible/canal': ['Mandibular canal'],
+    'muscles/outer': ['Masseter', 'Buccinator'],
+    'muscles/middle': ['Temporalis'],
+    'muscles/deep': ['Lateral pterygoid', 'Medial pterygoid'],
+    'muscles/inner': ['Medial pterygoid', 'Mylohyoid', 'Genioglossus', 'Geniohyoid'],
+    'muscles/face': ['Orbicularis oris', 'Zygomaticus major', 'Platysma'],
+    'muscles/neck': ['Digastric (anterior belly)', 'Digastric (posterior belly)', 'Stylohyoid', 'Sternocleidomastoid'],
+    'arteries/deep': ['Maxillary artery', 'Inferior alveolar artery', 'Posterior superior alveolar artery', 'Facial artery'],
+    'arteries/neck': ['Common carotid artery', 'External carotid artery', 'Internal carotid artery', 'Superior thyroid artery'],
+    'arteries/surface': ['Superficial temporal artery', 'Angular artery'],
+    'veins/surface': ['Retromandibular vein', 'Facial vein'],
+    'veins/deep': ['Pterygoid venous plexus', 'Maxillary vein'],
+    'veins/neck': ['Internal jugular vein', 'External jugular vein', 'Anterior jugular vein']
   }
   for (const [key, names] of Object.entries(on)) for (const name of names) pin(key, name)
   const not = (key: string, name: string) => assert.ok(!view(key).pins.some((p: any) => p.name === name), `${name} cannot be seen on ${key}`)
@@ -45,6 +57,12 @@ test('markers keep their anatomical relations to each other', () => {
   assert.ok(lat('Coronoid process').x < lat('Mandibular notch').x && lat('Mandibular notch').x < lat('Head of mandible (condyle)').x)
   assert.ok(med('Sublingual fossa').x < med('Mylohyoid line').x && med('Submandibular fossa').y > med('Mylohyoid line').y)
   assert.ok(med('Lingula').x < med('Mandibular foramen').x, 'the lingula is on the front edge of the foramen')
+  // The head faces left in the muscle plates and right in the deep and surface vessel plates.
+  const deep = at('muscles/deep'), neck = at('muscles/neck'), art = at('arteries/deep'), low = at('arteries/neck'), vein = at('veins/deep')
+  order(deep('Temporalis'), deep('Lateral pterygoid'), deep('Medial pterygoid')); order(neck('Mylohyoid'), neck('Hyoid bone'), neck('Thyrohyoid'), neck('Sternohyoid'))
+  order(art('Superficial temporal artery'), art('Maxillary artery'), art('External carotid artery')); assert.ok(art('Posterior deep temporal artery').x < art('Anterior deep temporal artery').x)
+  order(low('External carotid artery'), low('Common carotid artery'), low('Subclavian artery')); assert.ok(low('External carotid artery').x < low('Internal carotid artery').x, 'the external carotid is in front')
+  order(vein('Superficial temporal vein'), vein('Maxillary vein'), vein('Retromandibular vein')); assert.ok(pin('veins/surface', 'Facial vein').x < pin('arteries/surface', 'Facial artery').x, 'the vein is behind the artery')
   // The drawn canal starts at the mandibular foramen and ends at the mental foramen.
   const line = view('mandible/canal').line.match(/\d+/g).map(Number), ends = at('mandible/canal')
   assert.deepEqual(line.slice(0, 2), [ends('Mandibular foramen').x, ends('Mandibular foramen').y]); assert.deepEqual(line.slice(-2), [ends('Mental foramen').x, ends('Mental foramen').y])
@@ -59,6 +77,9 @@ test('typed answers allow capitals, synonyms and a small slip, but not a differe
   const v = view('skull/superior'), ok = (name: string, said: string) => matches(v, pin(v.key, name), said)
   assert.ok(ok('Foramen ovale', '  the FORAMEN  Ovale. ')); assert.ok(ok('Foramen spinosum', 'foramen spinosom')); assert.ok(ok('Internal acoustic meatus', 'Internal auditory meatus'))
   for (const [name, said] of [['Foramen ovale', ''], ['Foramen ovale', 'foramen'], ['Foramen ovale', 'foramen rotundum'], ['Optic canal', 'carotid canal'], ['Foramen ovale', '<b>']]) assert.ok(!ok(name, said), `${said} for ${name}`)
+  const on = (key: string, name: string, said: string) => matches(view(key), pin(key, name), said)
+  assert.ok(on('arteries/deep', 'Maxillary artery', 'internal maxillary artery')); assert.ok(on('veins/neck', 'Internal jugular vein', 'IJV')); assert.ok(on('muscles/neck', 'Digastric (anterior belly)', 'anterior belly of the digastric'))
+  for (const [key, name, said] of [['veins/neck', 'Internal jugular vein', 'external jugular vein'], ['muscles/face', 'Zygomaticus minor', 'zygomaticus major'], ['muscles/deep', 'Lateral pterygoid', 'medial pterygoid'], ['muscles/neck', 'Digastric (anterior belly)', 'digastric']]) assert.ok(!on(key, name, said), `${said} for ${name}`)
   const orbit = view('skull/orbit')
   assert.ok(!matches(orbit, pin('skull/orbit', 'Superior orbital fissure'), 'inferior orbital fissure'))
   assert.ok(!matches(view('mandible/medial'), pin('mandible/medial', 'Mylohyoid line'), 'mylohyoid groove'))
@@ -86,6 +107,15 @@ test('on a phone, badges are far enough apart to tap and stay off the plate', ()
     for (const p of L.pins) assert.ok(p.bx < L.left || p.bx > L.left + L.w)
   }
 })
+test('on the muscle and vessel views, no pointer line runs through another marker', () => {
+  for (const v of views.filter(v => ['muscles', 'arteries', 'veins'].includes(v.topic))) for (const [width, margin] of [[336, 50], [620, 170], [660, 170]]) {
+    const { pins } = layout(v, width, margin)
+    for (const p of pins) for (const q of pins) if (p !== q) {
+      const dx = p.bx - p.x, dy = p.by - p.y, u = Math.max(0, Math.min(1, ((q.x - p.x) * dx + (q.y - p.y) * dy) / (dx * dx + dy * dy)))
+      assert.ok(Math.hypot(p.x + u * dx - q.x, p.y + u * dy - q.y) >= 4, `${v.key} at ${width}: ${p.id} crosses ${q.id}`)
+    }
+  }
+})
 test('the lab is reached from the menu, home and the Anatomy course, and opens on its own address', () => {
   const html = read('public/index.html'), app = read('public/app.js')
   assert.equal(html.match(/href="#anatomy"/g)!.length, 3); assert.match(html, /<a class="nav" href="#anatomy" data-page="anatomy">/)
@@ -93,7 +123,7 @@ test('the lab is reached from the menu, home and the Anatomy course, and opens o
   assert.match(app, /anatomy:'Anatomy Lab'/); assert.match(app, /window\.Anatomy\?\.onPage\(p\)/)
   assert.equal(app.match(/window\.Anatomy\?\.onSession\(\)/g)!.length, 2, 'progress follows the signed-in account')
   assert.match(read('public/study.js'), /\$\('anatomylink'\)\.hidden = st\.course === 'DSA'/)
-  assert.equal(TOPICS.length, 3); assert.equal(NEXT.length, 3); for (const [, , url] of SOURCES) assert.match(url, /^https:\/\/archive\.org\/details\//)
+  assert.deepEqual(TOPICS.map((t: any) => t.id), ['skull', 'mandible', 'face', 'muscles', 'arteries', 'veins']); assert.deepEqual(NEXT.map(([n]: string[]) => n), ['Cranial nerves']); for (const [, , url] of SOURCES) assert.match(url, /^https:\/\/archive\.org\/details\//)
   // Free like notes and 3D teeth, and nothing leaves the browser.
   assert.doesNotMatch(read('public/anatomy.js'), /supabase|fetch\(|premium|entitlement|Billing/i)
 })

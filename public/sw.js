@@ -1,6 +1,6 @@
 // Keeps a copy of the app's own files so it opens without a connection. Nothing else is ever stored:
 // not Supabase, not /api, not sign-in replies, not other sites.
-const CACHE = 'dentalos-shell-v12';
+const CACHE = 'dentalos-shell-v13';
 
 const ASSETS = [
   './',
@@ -23,7 +23,18 @@ const PLATES = [
   './anatomy/orbit.webp',
   './anatomy/mandible-lateral.webp',
   './anatomy/mandible-medial.webp',
-  './anatomy/skull-front.webp'
+  './anatomy/skull-front.webp',
+  './anatomy/muscle-outer.webp',
+  './anatomy/muscle-middle.webp',
+  './anatomy/muscle-deep.webp',
+  './anatomy/muscle-inner.webp',
+  './anatomy/muscle-face.webp',
+  './anatomy/muscle-neck.webp',
+  './anatomy/artery-deep.webp',
+  './anatomy/artery-neck.webp',
+  './anatomy/vein-deep.webp',
+  './anatomy/vein-neck.webp',
+  './anatomy/vessels-surface.webp'
 ];
 const PATHS = [...ASSETS, ...PLATES].map(asset => new URL(asset, self.location.href).pathname);
 
