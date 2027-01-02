@@ -1,38 +1,39 @@
-# DentalOS v2 — Cloud-ready foundation
+# DentalOS
 
-Responsive installable PWA with a personal clinical logbook, Supabase authentication/cloud sync integration, a DSA/DSB study hub starter, and an AI tutor Edge Function scaffold.
+An installable study app for dental students: clinical logbook, notes, resources, flashcards, quizzes
+and an AI tutor. Plain HTML, CSS and JavaScript in `public/`, with no build step.
 
-## What works now
-- Responsive dashboard, logbook CRUD, search/filter and JSON export.
-- Supabase email/password sign-up, sign-in, password-reset email flow (once configured).
-- User-scoped cloud logbook reads/writes using Row Level Security.
-- DSA/DSB study hub landing cards reflecting broad subject areas in the supplied notes.
-- AI tutor interface accepting a question and optional pasted source excerpt.
-- Supabase Edge Function scaffold that keeps the AI provider key on the server.
+| Part | Where |
+| --- | --- |
+| App | `public/` (the only folder that is served) |
+| AI, file reading and access checks | `netlify/functions/`, `netlify/lib/` |
+| Accounts, data and private files | Supabase, described by `supabase/migrations/` |
+| Student Plus payments | `supabase/functions/`, sales open, first real payment pending; see `docs/square-billing.md` |
 
-## Required setup (not activated yet)
-1. Create a Supabase project at https://supabase.com.
-2. Open SQL Editor and run `supabase-setup.sql`.
-3. Copy `config.example.js` to `config.js` (or edit `config.js`) and enter the project's Project URL and publishable/anon key.
-4. In Supabase Authentication settings, configure the site's allowed redirect URLs and email confirmation.
-5. Deploy the Edge Function:
-   - Install Supabase CLI and log in.
-   - `supabase functions deploy dentalos-tutor`
-   - `supabase secrets set OPENAI_API_KEY=YOUR_PROVIDER_KEY`
-6. Host the folder over HTTPS (Netlify, Cloudflare Pages, etc.). Service workers need HTTPS or localhost.
+Notes, resources, flashcard review and the logbook are free. The AI tools need Student Plus, which the
+server checks on every request. See `docs/ai-study.md` for AI setup, limits and how sources are checked, and
+`docs/release-report.md` for what is left to do before launch.
 
-## Security notes
-- Browser code must contain only the Supabase publishable/anon key. Never expose a service-role key or AI provider secret.
-- RLS policies restrict clinical entries and study file objects to the signed-in owner.
-- Supabase Auth manages passwords; DentalOS does not store raw passwords.
-- This is a starter implementation. Before real use, test auth confirmation, reset redirects, RLS, cross-device conflict handling, backups, and account deletion.
-- The AI tutor only receives the question and optional excerpt supplied in the interface. It does NOT yet parse or index the entire DSA/DSB PDFs.
+## Working on it
 
-## DSA / DSB source map (initial)
-- DEN1DSA notes: anatomy and physiology foundations, cells and tissues, organ systems, digestive function and salivary-gland material.
-- DEN1DSB notes: oral cavity and vestibule, palate, tongue/papillae, salivary glands and ducts, oral/head-and-neck anatomy and related sensory innervation.
+```
+npm ci
+npm run check          # typecheck and study tests
+npm run test:billing   # billing tests (needs Deno)
+netlify dev            # the app, with real AI through Netlify AI Gateway
+```
 
-These are broad topic labels, not a complete extraction of either PDF. The full searchable course library requires a PDF text extraction/chunking/indexing pipeline. The original notes should remain the source of truth; AI should not silently substitute general knowledge.
+`netlify dev` talks to the live Supabase project unless you set `SUPABASE_URL` and
+`SUPABASE_PUBLISHABLE_KEY` and change `public/config.js` to match.
 
-## Privacy and scope
-Personal learning logbook only; not an official clinical record, patient chart, competency sign-off or university system. Never store patient-identifiable information. Follow university and placement policies.
+## Rules
+
+- The browser gets only the Supabase publishable key. AI and Square keys stay on the server.
+- Row level security limits every student to their own rows and files.
+- When you change a file in `public/`, raise the cache version in `public/sw.js`.
+- `public/vendor/supabase.js` is a copy of the library in `package-lock.json`. After upgrading, copy it again;
+  a test fails if the two differ.
+- Pages run no inline or third-party scripts. The policy in `netlify.toml` blocks them, and names the
+  Supabase project, so change it there too if `public/config.js` changes.
+- This is a personal learning tool, not a patient record, clinical advice or a university sign-off
+  system. Never enter patient-identifiable information.

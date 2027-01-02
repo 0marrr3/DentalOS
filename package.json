@@ -1,0 +1,30 @@
+{
+  "name": "dentalos",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/study/*.test.ts",
+    "test:billing": "deno test -A --no-lock tests/billing",
+    "check": "npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15",
+    "@supabase/supabase-js": "^2.121.0",
+    "mammoth": "^1.13.1",
+    "openai": "^7.83.0",
+    "unpdf": "^3.1.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@netlify/functions": "^7.1.1",
+    "@types/node": "^26.6.12",
+    "jszip": "^3.10.2",
+    "pdf-lib": "^1.17.1",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  }
+}
