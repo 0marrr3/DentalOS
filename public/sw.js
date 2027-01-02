@@ -1,6 +1,6 @@
 // Keeps a copy of the app's own files so it opens without a connection. Nothing else is ever stored:
 // not Supabase, not /api, not sign-in replies, not other sites.
-const CACHE = 'dentalos-shell-v10';
+const CACHE = 'dentalos-shell-v11';
 
 const ASSETS = [
   './',
@@ -10,6 +10,7 @@ const ASSETS = [
   './app.js',
   './billing.js',
   './study.js',
+  './teeth.js',
   './config.js',
   './manifest.webmanifest',
   './icon.svg'
