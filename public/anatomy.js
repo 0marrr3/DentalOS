@@ -7,7 +7,7 @@ window.Anatomy = (() => {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
 
   // ---------- content ----------
-  const SOBOTTA = 'Sobotta & McMurrich 1914'
+  const SOBOTTA = 'Sobotta & McMurrich 1914', CLEANED = 'printed captions and pointer lines removed'
   const TOPICS = [
     {
       id: 'skull', name: 'Skull & cranial base', about: 'The foramina, fissures and canals, and what passes through each.', thumb: '50% 46%',
@@ -137,11 +137,229 @@ window.Anatomy = (() => {
           ]
         }
       ]
+    },
+    {
+      id: 'muscles', name: 'Muscles of the head & neck', about: 'The four muscles of mastication, the muscles of the face, and the floor of the mouth and neck.', thumb: '50% 50%',
+      views: [
+        {
+          id: 'outer', name: 'Chewing, outer', img: 'muscle-outer', w: 1300, h: 1201, alt: 'Side of the head, facing left, with the skin and the surface muscles of the face removed', source: `${SOBOTTA}, vol. 1, Fig. 262; ${CLEANED}`,
+          hint: 'The head faces left. Some surface muscles have been cut, so only their ends show.',
+          pins: [
+            ['Masseter', 571, 958, 'Runs from the zygomatic arch to the outer side of the ramus and angle. Raises the mandible. Supplied by the masseteric nerve (V3).', ['masseter muscle'], 'r'],
+            ['Temporal fascia', 875, 210, 'A strong sheet over the temporalis. It is attached below to the zygomatic arch, and the muscle partly arises from it.', ['temporalis fascia']],
+            ['Buccinator', 395, 900, 'The muscle of the cheek. Keeps food between the teeth. Supplied by the facial nerve (VII), so it is not a muscle of mastication.', ['buccinator muscle']],
+            ['Parotid gland', 793, 818, 'The largest salivary gland. The facial nerve branches inside it but does not supply it.', ['parotid', 'parotid salivary gland']],
+            ['Orbicularis oris', 243, 911, 'Circles the mouth and closes the lips. Supplied by the facial nerve (VII).', []],
+            ['Orbicularis oculi', 372, 438, 'Circles the eye and closes the lids. Supplied by the facial nerve (VII).', []],
+            ['Levator anguli oris', 349, 724, 'Arises from the canine fossa, below the infraorbital foramen, and raises the corner of the mouth.', ['caninus', 'levator anguli oris muscle']],
+            ['Mentalis', 214, 1128, 'Arises from the front of the mandible and lifts the skin of the chin, pushing up the lower lip.', ['mentalis muscle']],
+            ['Sternocleidomastoid', 921, 911, 'Runs to the mastoid process from the sternum and clavicle. Turns the face to the opposite side. Supplied by the accessory nerve (XI).', ['scm', 'sternomastoid', 'sternocleidomastoid muscle']],
+            ['Frontal belly of occipitofrontalis', 442, 128, 'Raises the eyebrows and wrinkles the forehead. Supplied by the facial nerve (VII).', ['frontalis', 'frontal belly', 'occipitofrontalis frontal belly']],
+            ['Occipital belly of occipitofrontalis', 1214, 502, 'Pulls the scalp backwards. Supplied by the posterior auricular branch of the facial nerve (VII).', ['occipitalis', 'occipital belly', 'occipitofrontalis occipital belly']]
+          ]
+        },
+        {
+          id: 'middle', name: 'Chewing, middle', img: 'muscle-middle', w: 1300, h: 1295, alt: 'Side of the head, facing left, with the zygomatic arch and the sheet over the temple removed', source: `${SOBOTTA}, vol. 1, Fig. 264; ${CLEANED}`,
+          hint: 'The head faces left. The zygomatic arch is gone, and one large muscle has been cut through near the angle of the jaw.',
+          pins: [
+            ['Temporalis', 772, 308, 'Fans out over the temporal fossa and inserts on the coronoid process. Raises the mandible; its back fibres pull it backwards. Supplied by the deep temporal nerves (V3).', ['temporal muscle', 'temporalis muscle']],
+            ['Masseter', 625, 1029, 'Only its lower end is left, on the outer side of the ramus and angle. It normally reaches up to the zygomatic arch.', ['masseter muscle']],
+            ['Buccinator', 386, 899, 'Arises from both jaws beside the molars and from the pterygomandibular raphe. An inferior alveolar nerve block needle passes through it.', ['buccinator muscle']],
+            ['Corrugator supercilii', 278, 476, 'Draws the eyebrows together, making upright creases above the nose.', ['corrugator', 'corrugator muscle']],
+            ['Procerus', 195, 547, 'Lies over the bridge of the nose and pulls down the skin between the eyebrows.', ['procerus nasi']],
+            ['Splenius capitis', 1102, 859, 'A muscle of the back of the neck. Extends the head and turns it to the same side.', ['splenius']],
+            ['Sternocleidomastoid', 886, 922, 'Attaches to the mastoid process behind the ear. Supplied by the accessory nerve (XI).', ['scm', 'sternomastoid', 'sternocleidomastoid muscle']],
+            ['Parotid gland', 761, 842, 'Fills the space behind the ramus, in front of the ear and the sternocleidomastoid.', ['parotid', 'parotid salivary gland']],
+            ['Epicranial aponeurosis', 1045, 149, 'The sheet that joins the frontal and occipital bellies of occipitofrontalis across the top of the head.', ['galea aponeurotica', 'galea', 'aponeurosis epicranialis']],
+            ['Mentalis', 229, 1194, 'Arises from the front of the mandible and lifts the skin of the chin.', ['mentalis muscle']],
+            ['Auricularis posterior', 1102, 668, 'A small muscle behind the ear. Supplied by the facial nerve (VII).', ['posterior auricular muscle', 'posterior auricularis']]
+          ]
+        },
+        {
+          id: 'deep', name: 'Chewing, deep', img: 'muscle-deep', w: 1100, h: 1303, alt: 'Side of the face, facing left, with the cheekbone, the coronoid process and the outer chewing muscle removed', source: `${SOBOTTA}, vol. 1, Fig. 266; ${CLEANED}`,
+          hint: 'The head faces left with the mouth open. The coronoid process has been removed to show what lies behind it.',
+          pins: [
+            ['Lateral pterygoid', 804, 643, 'Runs back from the sphenoid to the neck of the mandible and the joint disc. Pulls the condyle forwards, which helps open the mouth. Supplied by V3.', ['external pterygoid', 'pterygoideus lateralis', 'lateral pterygoid muscle']],
+            ['Medial pterygoid', 844, 918, 'Runs down and back to the inner side of the angle. Raises the mandible. Supplied by V3.', ['internal pterygoid', 'pterygoideus medialis', 'medial pterygoid muscle']],
+            ['Buccinator', 580, 948, 'The muscle of the cheek. It meets the superior constrictor of the pharynx at the pterygomandibular raphe.', ['buccinator muscle']],
+            ['Parotid duct', 580, 804, 'Cut short here. It crosses the masseter, pierces the buccinator and opens opposite the upper second molar.', ['stensen duct', 'stensens duct', 'stenson duct', 'duct of parotid gland']],
+            ['Temporalis', 814, 175, 'The lower part has been removed with the coronoid process, where it inserts.', ['temporal muscle', 'temporalis muscle']],
+            ['TMJ capsule', 1038, 551, 'The loose sleeve around the temporomandibular joint. Part of the lateral pterygoid inserts on it and on the disc.', ['capsule of tmj', 'articular capsule', 'joint capsule', 'capsule of temporomandibular joint', 'temporomandibular joint capsule', 'tmj', 'temporomandibular joint']],
+            ['Mentalis', 361, 1218, 'Arises from the front of the mandible and lifts the skin of the chin.', ['mentalis muscle']],
+            ['Orbicularis oculi', 520, 310, 'Only the eyelid part is left. It closes the lids gently, as in blinking.', [], 'r'],
+            ['Nasalis', 193, 490, 'Lies on the side of the nose. It narrows and widens the nostril.', ['nasalis muscle']],
+            ['Procerus', 163, 415, 'Lies over the bridge of the nose and pulls down the skin between the eyebrows.', ['procerus nasi']],
+            ['Corrugator supercilii', 356, 277, 'Cut short here. Draws the eyebrows together.', ['corrugator', 'corrugator muscle']]
+          ]
+        },
+        {
+          id: 'inner', name: 'Chewing, inner', img: 'muscle-inner', w: 1300, h: 954, alt: 'Inner side of one half of the jaws, front teeth on the left, with the tongue and soft palate removed', source: `${SOBOTTA}, vol. 1, Fig. 265; ${CLEANED}`,
+          hint: 'You are looking from the tongue side, with the front teeth on the left. Several muscles are cut close to the bone.',
+          pins: [
+            ['Medial pterygoid', 861, 548, 'Inserts on the inner side of the ramus and angle, opposite the masseter. The two form a sling around the jaw.', ['internal pterygoid', 'pterygoideus medialis', 'medial pterygoid muscle']],
+            ['Lateral pterygoid', 984, 357, 'Seen behind and above the medial pterygoid, running back to the neck of the mandible.', ['external pterygoid', 'pterygoideus lateralis', 'lateral pterygoid muscle']],
+            ['Mylohyoid', 479, 705, 'Cut along its origin, the mylohyoid line. With its partner it forms the floor of the mouth. Supplied by the nerve to mylohyoid (V3).', ['mylohyoid muscle']],
+            ['Genioglossus', 165, 730, 'Cut at its origin, the upper genial tubercles. Pushes the tongue forwards. Supplied by the hypoglossal nerve (XII).', ['genioglossus muscle']],
+            ['Geniohyoid', 131, 777, 'Cut at its origin, the lower genial tubercles. Pulls the hyoid forwards. Supplied by C1 fibres carried with the hypoglossal nerve.', ['geniohyoid muscle']],
+            ['Digastric (anterior belly)', 145, 914, 'Attaches to the digastric fossa on the lower border of the mandible. Supplied by the nerve to mylohyoid (V3).', ['anterior belly of digastric', 'anterior digastric', 'digastric']],
+            ['Pterygoid hamulus', 727, 423, 'A small hook on the medial pterygoid plate. The tendon of tensor veli palatini turns around it, and the pterygomandibular raphe starts from it.', ['hamulus', 'hamulus of pterygoid process', 'hamular process', 'pterygoid hook'], 'l'],
+            ['Stylomandibular ligament', 991, 644, 'Runs from the styloid process to the angle of the mandible.', []],
+            ['Styloid process', 1031, 524, 'Stylohyoid, styloglossus and stylopharyngeus arise from it. Their cut ends are close by.', ['styloid']]
+          ]
+        },
+        {
+          id: 'face', name: 'Face', img: 'muscle-face', w: 1200, h: 1431, alt: 'Head turned slightly to the left with the skin removed', source: `${SOBOTTA}, vol. 1, Fig. 260; ${CLEANED}`,
+          hint: 'The head faces left. Apart from one large neck muscle, every muscle pinned here is supplied by the facial nerve (VII).',
+          pins: [
+            ['Frontal belly of occipitofrontalis', 491, 138, 'Raises the eyebrows and wrinkles the forehead. It has no attachment to bone.', ['frontalis', 'frontal belly', 'occipitofrontalis frontal belly'], 'l'],
+            ['Orbicularis oculi', 554, 470, 'The outer part shuts the eye tightly; the eyelid part closes it gently. In facial palsy the eye may not close.', [], 'l'],
+            ['Zygomaticus major', 502, 795, 'From the zygomatic bone to the corner of the mouth. Pulls it up and out, as in smiling.', ['zygomaticus'], 'r'],
+            ['Risorius', 578, 905, 'Pulls the corner of the mouth sideways.', ['risorius muscle'], 'r'],
+            ['Levator labii superioris', 335, 705, 'From the lower rim of the orbit to the upper lip, which it raises. It covers the infraorbital foramen.', [], 'r'],
+            ['Levator labii superioris alaeque nasi', 236, 770, 'Runs beside the nose. Raises the upper lip and widens the nostril.', ['llsan', 'levator labii superioris alaeque nasi muscle'], 'l'],
+            ['Zygomaticus minor', 377, 750, 'Runs to the upper lip, in front of the zygomaticus major, and helps raise the lip.', [], 'r'],
+            ['Levator anguli oris', 348, 830, 'Lies deep to the muscles that raise the upper lip. Raises the corner of the mouth.', ['caninus', 'levator anguli oris muscle'], 'l'],
+            ['Orbicularis oris', 279, 938, 'Circles the mouth. Closes and purses the lips.', [], 'l'],
+            ['Depressor labii inferioris', 319, 1081, 'Pulls the lower lip down and slightly outwards.', ['quadratus labii inferioris'], 'l'],
+            ['Depressor anguli oris', 434, 1110, 'Pulls the corner of the mouth down.', ['triangularis'], 'l'],
+            ['Platysma', 617, 1201, 'A thin sheet in the skin of the neck, reaching up over the lower border of the mandible. Supplied by the cervical branch of VII.', ['platysma muscle'], 'r'],
+            ['Nasalis', 171, 630, 'Lies on the side of the nose. It narrows and widens the nostril.', ['nasalis muscle'], 'l'],
+            ['Procerus', 154, 561, 'Lies over the bridge of the nose and pulls down the skin between the eyebrows.', ['procerus nasi'], 'l'],
+            ['Sternocleidomastoid', 846, 1064, 'The one muscle pinned here that is not supplied by the facial nerve. Its motor supply is the accessory nerve (XI).', ['scm', 'sternomastoid', 'sternocleidomastoid muscle'], 'r'],
+            ['Parotid fascia', 765, 904, 'The covering of the parotid gland, continued forwards over the masseter.', ['parotideomasseteric fascia', 'parotid masseteric fascia', 'masseteric fascia', 'parotid capsule'], 'r']
+          ]
+        },
+        {
+          id: 'neck', name: 'Neck', img: 'muscle-neck', w: 1100, h: 1483, alt: 'Left side of the neck with the chin raised and the skin removed', source: `${SOBOTTA}, vol. 1, Fig. 256; ${CLEANED}`,
+          hint: 'The chin points left and up. The collar bone is at the bottom.',
+          pins: [
+            ['Sternocleidomastoid', 511, 856, 'Divides the neck into anterior and posterior triangles. Supplied by the accessory nerve (XI).', ['scm', 'sternomastoid', 'sternocleidomastoid muscle'], 'r'],
+            ['Digastric (anterior belly)', 258, 420, 'From the mandible to the tendon held at the hyoid. Helps open the mouth. Supplied by the nerve to mylohyoid (V3).', ['anterior belly of digastric', 'anterior digastric']],
+            ['Digastric (posterior belly)', 558, 564, 'From the medial side of the mastoid process to the tendon at the hyoid. Supplied by the facial nerve (VII).', ['posterior belly of digastric', 'posterior digastric']],
+            ['Stylohyoid', 503, 554, 'From the styloid process to the hyoid. Supplied by the facial nerve (VII).', ['stylohyoid muscle'], 'r'],
+            ['Mylohyoid', 270, 541, 'Lies above the anterior belly of digastric and forms the floor of the mouth.', ['mylohyoid muscle']],
+            ['Hyoid bone', 270, 606, 'Hangs from muscles and ligaments and joins no other bone. The suprahyoid muscles are above it, the infrahyoid muscles below.', ['hyoid']],
+            ['Thyrohyoid', 287, 685, 'From the thyroid cartilage to the hyoid. Supplied by C1 fibres carried with the hypoglossal nerve.', ['thyrohyoid muscle']],
+            ['Omohyoid (superior belly)', 212, 850, 'Runs from the intermediate tendon up to the hyoid. Supplied by the ansa cervicalis.', ['superior belly of omohyoid', 'superior omohyoid']],
+            ['Omohyoid (inferior belly)', 478, 1211, 'Runs from the scapula to the intermediate tendon, crossing the posterior triangle.', ['inferior belly of omohyoid', 'inferior omohyoid'], 'r'],
+            ['Sternohyoid', 153, 999, 'From the sternum and clavicle to the hyoid, which it lowers. Supplied by the ansa cervicalis.', ['sternohyoid muscle']],
+            ['Levator scapulae', 616, 907, 'From the upper cervical vertebrae to the scapula, which it raises.', []],
+            ['Trapezius', 765, 953, 'Its front edge is the back border of the posterior triangle. Supplied by the accessory nerve (XI).', ['trapezius muscle']],
+            ['Scalene muscles', 467, 1068, 'From the cervical vertebrae to the upper two ribs. The brachial plexus and subclavian artery pass between the anterior and middle ones.', ['scalenes', 'scalene', 'scaleni'], 'r'],
+            ['Submandibular gland', 398, 494, 'Wraps around the back edge of the mylohyoid. Its duct opens beside the lingual frenulum.', ['submandibular', 'submaxillary gland', 'submandibular salivary gland']],
+            ['Splenius capitis', 759, 735, 'Seen between the sternocleidomastoid and the trapezius in the posterior triangle.', ['splenius']]
+          ]
+        }
+      ]
+    },
+    {
+      id: 'arteries', name: 'Arteries of the head & neck', about: 'The carotids, the branches of the external carotid, and the supply of the teeth and jaws.', thumb: '50% 50%',
+      views: [
+        {
+          id: 'deep', name: 'Deep face', img: 'artery-deep', w: 1300, h: 1472, alt: 'Side of the face, facing right, opened to show red vessels deep to the jaw', source: `${SOBOTTA}, vol. 3, Fig. 543; ${CLEANED}`,
+          hint: 'The head faces right. Part of the ramus is removed and the mandibular canal is open. Arteries are red and nerves are yellow.',
+          pins: [
+            ['Maxillary artery', 306, 721, 'The larger terminal branch of the external carotid. Passes deep to the neck of the mandible and supplies the teeth, jaws, palate and nasal cavity.', ['internal maxillary artery', 'maxillary'], 'r'],
+            ['Transverse facial artery', 277, 655, 'A branch of the superficial temporal. Crosses the masseter between the zygomatic arch and the parotid duct. Cut short here.', ['transverse facial']],
+            ['Inferior alveolar artery', 395, 835, 'Enters the mandibular foramen with its nerve and supplies the lower teeth. Its mental branch leaves at the mental foramen.', ['inferior alveolar', 'inferior dental artery', 'iaa'], 'r'],
+            ['External carotid artery', 194, 888, 'Ends behind the neck of the mandible by dividing into the maxillary and superficial temporal arteries.', ['external carotid', 'eca']],
+            ['Superficial temporal artery', 218, 520, 'The smaller terminal branch of the external carotid. Its pulse can be felt in front of the ear.', ['superficial temporal', 'sta']],
+            ['Anterior deep temporal artery', 691, 474, 'A branch of the maxillary artery that runs up between the temporalis and the skull.', ['anterior deep temporal']],
+            ['Posterior deep temporal artery', 540, 417, 'A branch of the maxillary artery to the back part of the temporalis.', ['posterior deep temporal'], 'r'],
+            ['Buccal artery', 572, 693, 'A branch of the maxillary artery. Runs with the buccal nerve to the buccinator and cheek.', ['buccal', 'buccinator artery', 'long buccal artery'], 'r'],
+            ['Posterior superior alveolar artery', 704, 642, 'Enters the back of the maxilla to supply the upper molars and premolars. It can be injured during a posterior superior alveolar block, causing a haematoma.', ['posterior superior alveolar', 'psa', 'psa artery', 'posterior superior dental artery']],
+            ['Facial artery', 858, 1023, 'Crosses the lower border of the mandible in front of the masseter, then climbs towards the inner corner of the eye.', ['external maxillary artery', 'facial']],
+            ['Submental artery', 659, 1305, 'A branch of the facial artery that runs forwards below the mylohyoid towards the chin.', ['submental']],
+            ['Middle temporal artery', 289, 417, 'A branch of the superficial temporal that pierces the temporal fascia to reach the temporalis.', ['middle temporal']],
+            ['Posterior auricular artery', 140, 752, 'A branch of the external carotid that runs up behind the ear.', ['posterior auricular']],
+            ['Occipital artery', 103, 862, 'Leaves the back of the external carotid and runs to the back of the scalp.', ['occipital']],
+            ['Internal carotid artery', 171, 1339, 'Gives no branches in the neck. Enters the skull through the carotid canal.', ['internal carotid', 'ica']]
+          ]
+        },
+        {
+          id: 'neck', name: 'Neck', img: 'artery-neck', w: 1200, h: 1553, alt: 'Left side of the neck, chin raised, opened to show red vessels', source: `${SOBOTTA}, vol. 3, Fig. 539; ${CLEANED}`,
+          hint: 'The chin points left and up. The large blue vein has been cut away; black crosses mark its cut ends.',
+          pins: [
+            ['External carotid artery', 424, 753, 'Supplies the face, jaws, scalp and most of the neck. At its start it lies in front of the internal carotid.', ['external carotid', 'eca']],
+            ['Internal carotid artery', 447, 797, 'Runs up to the carotid canal without branching in the neck. Supplies the brain and the eye.', ['internal carotid', 'ica'], 'r'],
+            ['Common carotid artery', 378, 1051, 'Usually divides at the upper border of the thyroid cartilage. Lies in the carotid sheath with the internal jugular vein and vagus nerve.', ['common carotid', 'cca']],
+            ['Superior thyroid artery', 354, 878, 'Usually the first branch from the front of the external carotid. Runs down to the thyroid gland.', ['superior thyroid']],
+            ['Facial artery', 384, 574, 'Grooves the submandibular gland, then hooks over the lower border of the mandible to reach the face.', ['external maxillary artery', 'facial']],
+            ['Submental artery', 244, 516, 'The largest branch of the facial artery in the neck. Runs forwards below the mandible.', ['submental']],
+            ['Occipital artery', 696, 698, 'Runs back under the muscles attached to the mastoid process to reach the scalp.', ['occipital']],
+            ['Vertebral artery', 429, 1252, 'The first part of the subclavian gives it off. It climbs through the transverse foramina and enters the foramen magnum.', ['vertebral'], 'r'],
+            ['Thyrocervical trunk', 451, 1317, 'A short branch of the subclavian. It gives the inferior thyroid artery and branches to the neck and shoulder.', ['thyrocervical', 'thyrocervical artery'], 'r'],
+            ['Subclavian artery', 422, 1366, 'Arches over the first rib behind the scalenus anterior and continues as the axillary artery.', ['subclavian']],
+            ['Ascending cervical artery', 440, 1163, 'A small branch that climbs the front of the neck muscles, usually from the inferior thyroid artery.', ['ascending cervical'], 'r']
+          ]
+        },
+        {
+          id: 'surface', name: 'Surface', img: 'vessels-surface', w: 1200, h: 1513, alt: 'Side of the head, facing right, with the skin removed to show red and blue vessels', source: `${SOBOTTA}, vol. 3, Fig. 542; labels checked against Fig. 541`,
+          hint: 'The head faces right. Every pin here is on a red vessel, an artery.',
+          pins: [
+            ['Superficial temporal artery', 548, 633, 'Comes out of the top of the parotid gland in front of the ear and divides into frontal and parietal branches.', ['superficial temporal', 'sta']],
+            ['Frontal branch of superficial temporal artery', 619, 559, 'Winds forwards across the temple to the forehead.', ['frontal branch', 'frontal branch of superficial temporal', 'anterior branch of superficial temporal artery']],
+            ['Parietal branch of superficial temporal artery', 514, 413, 'Runs up and back over the side of the head.', ['parietal branch', 'parietal branch of superficial temporal', 'posterior branch of superficial temporal artery']],
+            ['Transverse facial artery', 686, 744, 'Leaves the front of the parotid gland and runs forwards above the parotid duct.', ['transverse facial']],
+            ['Angular artery', 1025, 653, 'The last part of the facial artery, beside the nose. It joins branches of the ophthalmic artery near the eye.', ['angular']],
+            ['Facial artery', 861, 948, 'Takes a winding course across the cheek, in front of the facial vein. Its pulse can be felt where it crosses the mandible.', ['external maxillary artery', 'facial']],
+            ['Occipital artery', 118, 547, 'Reaches the scalp at the back of the head beside the greater occipital nerve.', ['occipital']]
+          ]
+        }
+      ]
+    },
+    {
+      id: 'veins', name: 'Veins of the head & neck', about: 'The jugular veins, the veins of the face, and the pterygoid plexus.', thumb: '50% 45%',
+      views: [
+        {
+          id: 'surface', name: 'Surface', img: 'vessels-surface', w: 1200, h: 1513, alt: 'Side of the head, facing right, with the skin removed to show red and blue vessels', source: `${SOBOTTA}, vol. 3, Fig. 542; labels checked against Fig. 541`,
+          hint: 'The head faces right. Every pin here is on a blue vessel, a vein.',
+          pins: [
+            ['Superficial temporal vein', 573, 611, 'Drains the side of the scalp and runs down into the parotid gland, where it joins the maxillary vein.', ['superficial temporal']],
+            ['Facial vein', 757, 966, 'Lies behind the facial artery and takes a straighter course.', ['anterior facial vein', 'facial']],
+            ['Retromandibular vein', 573, 1046, 'Formed in the parotid gland by the superficial temporal and maxillary veins. Divides into anterior and posterior parts.', ['posterior facial vein', 'retromandibular']],
+            ['External jugular vein', 528, 1068, 'Forms below the parotid gland and runs down over the sternocleidomastoid. The branch seen here comes from behind the ear and scalp.', ['external jugular', 'ejv']],
+            ['Occipital vein', 102, 547, 'Drains the back of the scalp, next to the occipital artery.', ['occipital']],
+            ['Angular vein', 1021, 593, 'Begins at the inner corner of the eye and becomes the facial vein. It connects with the ophthalmic veins, so infection can reach the cavernous sinus.', ['angular']]
+          ]
+        },
+        {
+          id: 'deep', name: 'Deep face', img: 'vein-deep', w: 1300, h: 1471, alt: 'Side of the face, facing right, opened to show blue vessels deep to the jaw', source: `${SOBOTTA}, vol. 3, Fig. 592; ${CLEANED}`,
+          hint: 'The head faces right. Part of the ramus is removed, and the coronoid process is turned up with the muscle attached to it. Veins are blue.',
+          pins: [
+            ['Internal jugular vein', 438, 1265, 'The main vein of the head and neck. Starts at the jugular foramen and runs down in the carotid sheath.', ['internal jugular', 'ijv']],
+            ['Submental vein', 531, 1314, 'Runs back below the mandible from the chin to join the facial vein.', ['submental'], 'r'],
+            ['Facial vein', 769, 1001, 'Drains the face and crosses the lower border of the mandible behind the facial artery.', ['anterior facial vein', 'facial']],
+            ['Pterygoid venous plexus', 524, 676, 'A network around the pterygoid muscles. It connects with the cavernous sinus, so infection from the teeth can spread to it.', ['pterygoid plexus', 'pterygoid plexus of veins'], 'r'],
+            ['Retromandibular vein', 237, 895, 'Runs down behind the ramus, beside the external carotid artery.', ['posterior facial vein', 'retromandibular']],
+            ['Maxillary vein', 326, 777, 'A short vein that drains the pterygoid plexus into the retromandibular vein.', ['internal maxillary vein', 'maxillary']],
+            ['Superficial temporal vein', 251, 539, 'Runs down in front of the ear, beside the artery of the same name.', ['superficial temporal']],
+            ['Middle temporal vein', 320, 433, 'Drains the temporalis and joins the superficial temporal vein above the zygomatic arch.', ['middle temporal']],
+            ['Deep facial vein', 776, 737, 'Links the pterygoid plexus to the facial vein across the buccinator.', ['deep facial', 'facial anastomotic vein']]
+          ]
+        },
+        {
+          id: 'neck', name: 'Neck', img: 'vein-neck', w: 1300, h: 1354, alt: 'Front of the neck with the chin raised, opened to show blue vessels', source: `${SOBOTTA}, vol. 3, Fig. 593; ${CLEANED}`,
+          hint: 'The neck faces you. On the right of the picture a large muscle has been removed to show the deeper veins.',
+          pins: [
+            ['Facial vein', 905, 330, 'Crosses the lower border of the mandible into the neck and is joined there by part of the retromandibular vein.', ['anterior facial vein', 'facial']],
+            ['Common facial vein', 901, 489, 'Formed by the facial vein and the front part of the retromandibular vein. Opens into the internal jugular.', ['common facial']],
+            ['Internal jugular vein', 874, 862, 'Joins the subclavian vein behind the inner end of the clavicle to form the brachiocephalic vein.', ['internal jugular', 'ijv']],
+            ['External jugular vein', 394, 809, 'Crosses the sternocleidomastoid just under the skin and usually ends in the subclavian vein.', ['external jugular', 'ejv']],
+            ['Anterior jugular vein', 725, 1103, 'Runs down near the midline of the neck. Its size and course vary a great deal.', ['anterior jugular', 'ajv']],
+            ['Submental vein', 501, 358, 'Runs below the mandible. Here it connects the facial vein with the anterior jugular vein.', ['submental']],
+            ['Superior thyroid vein', 854, 690, 'Drains the upper part of the thyroid gland into the internal jugular vein.', ['superior thyroid']],
+            ['Jugular venous arch', 740, 1268, 'Joins the two anterior jugular veins just above the sternum. It can bleed during a low tracheostomy.', ['jugular arch', 'venous jugular arch']],
+            ['Transverse cervical vein', 269, 1187, 'Crosses the lower part of the neck and here joins the end of the external jugular vein.', ['transverse cervical']]
+          ]
+        }
+      ]
     }
   ]
-  const NEXT = [['Muscles of mastication', 'Masseter, temporalis and the pterygoids'], ['Cranial nerves', 'Course, foramina and supply'], ['Vessels of the head and neck', 'Branches of the external carotid and venous drainage']]
+  const NEXT = [['Cranial nerves', 'Course, foramina and supply']]
   const SOURCES = [
-    ['Sobotta J, McMurrich JP. Atlas and Text-book of Human Anatomy, vol. 1. Philadelphia: Saunders; 1914.', 'Every drawing in the lab, and the labels used to place the pins. Out of copyright; scan from the Internet Archive.', 'https://archive.org/details/atlastextbookofh01sobouoft'],
+    ['Sobotta J, McMurrich JP. Atlas and Text-book of Human Anatomy, vol. 1. Philadelphia: Saunders; 1914.', 'The drawings of bones and muscles, and the labels used to place their pins. Out of copyright; scan from the Internet Archive.', 'https://archive.org/details/atlastextbookofh01sobouoft'],
+    ['Sobotta J, McMurrich JP. Atlas and Text-book of Human Anatomy, vol. 3. Philadelphia: Saunders; 1907, reprinted 1914.', 'The drawings of arteries and veins, and the labels used to place their pins. Out of copyright; scan from the Internet Archive.', 'https://archive.org/details/atlasandtextboo02thomgoog'],
     ['Gray H. Anatomy of the Human Body, 20th ed. Philadelphia: Lea & Febiger; 1918.', 'Second check on the mandible and skull base (Figs. 176, 177, 187, 190 and 193), and the course of the mandibular canal. Public domain.', 'https://archive.org/details/anatomyofhumanbo1918gray']
   ]
   for (const t of TOPICS) for (const v of t.views) {
@@ -263,7 +481,7 @@ window.Anatomy = (() => {
       <svg class="lablines" width="${L.width}" height="${L.height}" aria-hidden="true">
         ${view.line ? `<path class="canal" transform="translate(${L.left} ${L.top}) scale(${L.k})" d="${view.line}"/>` : ''}
         ${L.pins.map(p => `<g data-line="${p.id}"><path class="halo" d="M${p.bx} ${p.by}L${p.x} ${p.y}"/><path d="M${p.bx} ${p.by}L${p.x} ${p.y}"/><circle cx="${p.x}" cy="${p.y}" r="4.5"/></g>`).join('')}</svg>
-      ${view.pins.map(p => { const q = at(p.id); return `<button type="button" class="pin" data-pin="${p.id}" style="left:${q.bx}px;top:${q.by}px"><i>${p.n}</i></button>${names ? `<span class="pinname ${q.side}" aria-hidden="true" style="top:${q.by}px">${esc(p.name)}</span>` : ''}` }).join('')}`
+      ${view.pins.map(p => { const q = at(p.id); return `<button type="button" class="pin" data-pin="${p.id}" style="left:${q.bx}px;top:${q.by}px"><i>${p.n}</i></button>${names ? `<span class="pinname ${q.side}" aria-hidden="true" style="top:${q.by}px">${esc(p.name).replace(/(cleido|retro|stylo|occipito)(?=[mf])/gi, '$1&shy;')}</span>` : ''}` }).join('')}`
     const img = $('labimg'), box2 = $('labfig')
     img.onload = () => $('labload')?.remove()
     img.onerror = () => { box2.style.cssText = ''; box2.innerHTML = '<div class="err" role="alert">This picture did not load. Check your connection.<br><button type="button" class="outline" data-lab="reload">Try again</button></div>' }

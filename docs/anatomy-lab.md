@@ -6,8 +6,9 @@ account, and is gone when the tab closes.
 
 ## Plates
 
-All six images are scans from Sobotta J, McMurrich JP, *Atlas and Text-book of Human Anatomy*, vol. 1 (Philadelphia:
-Saunders, 1914), which the Internet Archive lists as not in copyright: `atlastextbookofh01sobouoft`.
+All images are scans from Sobotta J, McMurrich JP, *Atlas and Text-book of Human Anatomy* (Philadelphia: Saunders),
+which the Internet Archive lists as not in copyright. Bones and muscles are from vol. 1 (1914,
+`atlastextbookofh01sobouoft`); arteries and veins are from vol. 3 (1907, reprinted 1914, `atlasandtextboo02thomgoog`).
 
 | File | Source | Pins checked against | Changes |
 | --- | --- | --- | --- |
@@ -16,8 +17,21 @@ Saunders, 1914), which the Internet Archive lists as not in copyright: `atlastex
 | `skull-front.webp`, `orbit.webp` | Fig. 37 | Fig. 38, same | Same |
 | `mandible-lateral.webp` | Fig. 91 | Its own printed pointers | As above, captions and pointer lines removed |
 | `mandible-medial.webp` | Fig. 93 | Its own printed pointers | As above, captions and pointer lines removed |
+| `muscle-outer.webp` | Vol. 1, Fig. 262 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `muscle-middle.webp` | Vol. 1, Fig. 264 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `muscle-deep.webp` | Vol. 1, Fig. 266 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `muscle-inner.webp` | Vol. 1, Fig. 265 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `muscle-face.webp` | Vol. 1, Fig. 260 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `muscle-neck.webp` | Vol. 1, Fig. 256 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `artery-deep.webp` | Vol. 3, Fig. 543 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `artery-neck.webp` | Vol. 3, Fig. 539 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `vein-deep.webp` | Vol. 3, Fig. 592 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `vein-neck.webp` | Vol. 3, Fig. 593 | Its own printed captions and pointers | Cropped, paper whitened, captions and pointer lines removed |
+| `vessels-surface.webp` | Vol. 3, Fig. 542 | Fig. 541, the same dissection with labels | Cropped, paper whitened |
 
-Gray's *Anatomy of the Human Body* (1918), Figs. 176, 177, 187, 190 and 193, was the second check.
+Gray's *Anatomy of the Human Body* (1918), Figs. 176, 177, 187, 190 and 193, was the second check for the bones only.
+The colour plates were retouched where lettering sat on the drawing, so small smooth patches there are not anatomy.
+`vessels-surface.webp` is used twice: once for arteries and once for veins.
 
 ## Left out or limited on purpose
 
@@ -26,6 +40,13 @@ Gray's *Anatomy of the Human Body* (1918), Figs. 176, 177, 187, 190 and 193, was
 - **Optic canal:** not clear from the front, so it is pinned only from above.
 - **Hypoglossal canal:** pinned only from below, where the plate shows a rod through it.
 - **Jugular foramen:** pinned only from above. From below the plate shows the jugular fossa, and the pin says so.
+
+- **Internal carotid in the deep face:** Fig. 543 does not caption it. It was identified from Fig. 592, which shows the
+  same dissection with that vessel named.
+- **Older names:** the plates say external maxillary, internal maxillary, anterior and posterior facial, caninus,
+  triangularis and quadratus. Pins use facial, maxillary, facial and retromandibular, and the current muscle names.
+- **Lingual and middle meningeal arteries, cavernous sinus, lingual vein:** not pinned, because these plates do not show
+  them clearly.
 
 ## Changing it
 
