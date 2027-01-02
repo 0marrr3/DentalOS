@@ -1,6 +1,6 @@
 // Keeps a copy of the app's own files so it opens without a connection. Nothing else is ever stored:
 // not Supabase, not /api, not sign-in replies, not other sites.
-const CACHE = 'dentalos-shell-v11';
+const CACHE = 'dentalos-shell-v12';
 
 const ASSETS = [
   './',
@@ -11,11 +11,21 @@ const ASSETS = [
   './billing.js',
   './study.js',
   './teeth.js',
+  './anatomy.js',
   './config.js',
   './manifest.webmanifest',
   './icon.svg'
 ];
-const PATHS = ASSETS.map(asset => new URL(asset, self.location.href).pathname);
+// Anatomy Lab plates are saved the first time they are seen, so installing the app stays quick.
+const PLATES = [
+  './anatomy/skull-inferior.webp',
+  './anatomy/skull-superior.webp',
+  './anatomy/orbit.webp',
+  './anatomy/mandible-lateral.webp',
+  './anatomy/mandible-medial.webp',
+  './anatomy/skull-front.webp'
+];
+const PATHS = [...ASSETS, ...PLATES].map(asset => new URL(asset, self.location.href).pathname);
 
 self.addEventListener('install', event => {
   event.waitUntil(

@@ -9,6 +9,7 @@
 <symbol id="i-log" viewBox="0 0 24 24"><path d="M6 4h12v16H6zM9 9h6M9 13h6M9 17h3"/></symbol>
 <symbol id="i-notes" viewBox="0 0 24 24"><path d="M12 6c-2-2-5-2-8-2v14c3 0 6 0 8 2 2-2 5-2 8-2V4c-3 0-6 0-8 2zM12 6v14"/></symbol>
 <symbol id="i-tooth" viewBox="0 0 24 24"><path d="M12 6c-2-1.500-4-2-5.500-1.500C4 5.300 4 8.500 5 11.500c1 3 1 8.500 3 8.500s1.500-6 4-6 2 6 4 6 2-5.500 3-8.500 1-6.200-1.500-7C16 4 14 4.500 12 6z"/></symbol>
+<symbol id="i-skull" viewBox="0 0 24 24"><path d="M8 16.500C5.500 15.500 4 13 4 10.500 4 6.500 7.500 4 12 4s8 2.500 8 6.500c0 2.500-1.500 5-4 6V20H8zM8.500 10.500v1M15.500 10.500v1M12 13v1.500M10.700 17.500V20M13.300 17.500V20"/></symbol>
 <symbol id="i-cards" viewBox="0 0 24 24"><path d="M4 8h12v12H4zM8 8V4h12v12h-4"/></symbol>
 <symbol id="i-quiz" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8.500 9l1.500 1.500L12.500 8M8.500 15l1.500 1.500 2.500-2.500M15 9.500h1M15 15.500h1"/></symbol>
 <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 3l2 6.5L20.5 12 14 14.5 12 21l-2-6.5L3.5 12 10 9.5z"/></symbol>
@@ -20,6 +21,7 @@
 <a class="nav" href="#home" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>Overview</a>
 <a class="nav" href="#learning" data-page="learning"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg>Study notes</a>
 <a class="nav" href="#teeth" data-page="teeth"><svg class="ico" aria-hidden="true"><use href="#i-tooth"/></svg>3D teeth</a>
+<a class="nav" href="#anatomy" data-page="anatomy"><svg class="ico" aria-hidden="true"><use href="#i-skull"/></svg>Anatomy Lab</a>
 <a class="nav" href="#cards" data-page="cards"><svg class="ico" aria-hidden="true"><use href="#i-cards"/></svg>Flashcards</a>
 <a class="nav" href="#quizzes" data-page="quizzes"><svg class="ico" aria-hidden="true"><use href="#i-quiz"/></svg>Quizzes</a>
 <a class="nav" href="#assistant" data-page="assistant"><svg class="ico" aria-hidden="true"><use href="#i-ai"/></svg>AI tutor</a>
@@ -32,6 +34,7 @@
 <div class="hero"><div><label>YOUR CLINICAL PORTFOLIO</label><h2>Every experience<br>is progress.</h2><p>Capture what you observe, practise and learn. Turn everyday clinical experiences into meaningful growth.</p><button class="light" id="heroAdd">+ Add a clinical experience</button></div><div class="heroart"><div class="orb"></div><div class="tooth">✧</div><small>LEARN · REFLECT · GROW</small></div></div>
 <div id="homestudy"></div>
 <a class="item toothlink" href="#teeth"><b>3D teeth</b><p>Turn a tooth, cut it open and name its parts.</p></a>
+<a class="item toothlink" href="#anatomy"><b>Anatomy Lab</b><p>Find and name the foramina, landmarks and bones of the skull and mandible.</p></a>
 <div class="sectionhead"><div><h2>Your overview</h2><p>A snapshot of your clinical development.</p></div><a href="#logbook" class="gotolog">View logbook →</a></div>
 <div class="stats"><article><i>▤</i><strong id="count">0</strong><b>Experiences recorded</b><small>Your clinical journey so far</small></article><article><i>◷</i><strong id="hours">0</strong><b>Hours reflected</b><small>Based on your entries</small></article><article><i>✳</i><strong id="cats">0</strong><b>Experience categories</b><small>Different areas explored</small></article></div>
 <div class="sectionhead"><div><h2>Recent experiences</h2><p>Your latest clinical reflections.</p></div><a href="#logbook" class="gotolog">See all →</a></div><div id="recent"></div>
@@ -43,6 +46,7 @@
 <div class="seg" role="group" aria-label="Library"><button data-act="lib-tab" data-v="notes">Notes</button><button data-act="lib-tab" data-v="sources">Resources</button></div>
 <input id="libsearch" class="searchbox" type="search" placeholder="Search" aria-label="Search your library" autocomplete="off">
 <div class="chips" role="group" aria-label="Course"><button data-act="lib-course" data-v="all">All</button><button data-act="lib-course" data-v="DSA">Physiology</button><button data-act="lib-course" data-v="DSB">Anatomy</button></div>
+<a class="item toothlink" href="#anatomy" id="anatomylink"><b>Anatomy Lab</b><p>Find and name the foramina, landmarks and bones of the skull and mandible.</p></a>
 <div id="library" aria-live="polite"></div>
 <a class="item toothlink" href="#teeth"><b>3D teeth</b><p>Turn a tooth, cut it open and name its parts.</p></a></section>
 <section class="page" id="page-teeth"><div class="pagetitle"><div><label>TOOTH ANATOMY</label><h1>3D teeth</h1><p>Turn a tooth, cut it open and name its parts.</p></div></div>
@@ -50,13 +54,14 @@
 <div class="toothgrid"><div id="toothstage"><div class="toothview"><canvas id="toothcanvas" tabindex="0" role="img"></canvas><p id="toothnogl" class="note warn" hidden>This browser cannot show 3D graphics. The descriptions still work, or try another browser.</p><div class="toothzoom"><button type="button" data-zoom="0.85" aria-label="Zoom in">+</button><button type="button" data-zoom="1.18" aria-label="Zoom out">−</button></div></div>
 <div class="toothviews" id="toothviews" role="group" aria-label="View from"></div><label class="toothcut" for="toothcut">Cut open<input id="toothcut" type="range" min="0" max="100" value="0"></label><button type="button" class="outline" id="toothreset">Reset view</button></div>
 <div><div class="note" id="toothfact" aria-live="polite"></div><div class="chips" id="toothparts" role="group" aria-label="Parts"></div><div class="panel"><h2 id="toothname"></h2><p id="toothabout"></p><dl id="toothsize"></dl></div><small class="studyfoot">Simplified teaching models built from typical textbook dimensions, not scans of real teeth. Real teeth vary, so check details against your course material.</small></div></div></section>
+<section class="page" id="page-anatomy"><div class="pagetitle" id="anatomyhead"><div><label>ANATOMY COURSE</label><h1>Anatomy Lab</h1><p>Pick a region, learn the markers, then name them from memory.</p></div></div><div id="anatomybody"></div></section>
 <section class="page" id="page-cards"><div class="pagetitle"><div><label>ACTIVE RECALL</label><h1>Flashcards</h1><p>Review what is due, or build a deck from your own material.</p></div></div><div class="seg phoneonly" role="group" aria-label="Practise"><button data-act="go-cards" aria-pressed="true">Flashcards</button><button data-act="go-quizzes" aria-pressed="false">Quizzes</button></div><div id="cardsbody" aria-live="polite"></div></section>
 <section class="page" id="page-quizzes"><div class="pagetitle"><div><label>TEST YOURSELF</label><h1>Quizzes</h1><p>Multiple choice and short answers, made from your own material.</p></div></div><div class="seg phoneonly" role="group" aria-label="Practise"><button data-act="go-cards" aria-pressed="false">Flashcards</button><button data-act="go-quizzes" aria-pressed="true">Quizzes</button></div><div id="quizbody" aria-live="polite"></div></section>
 <section class="page" id="page-assistant"><div class="pagetitle"><div><label>AI STUDY ASSISTANT</label><h1>AI tutor</h1><p>Every answer shows what came from your resources and what is general knowledge.</p></div></div><div id="thread" aria-live="polite"></div><form id="askform" class="askbox"></form><small class="studyfoot">For study support only, not diagnosis or clinical decisions. Never enter patient details.</small></section>
 <section class="page" id="page-progress"><div class="pagetitle"><div><label>YOUR ACTIVITY</label><h1>My progress</h1><p>Counts from your own reviews, notes and logbook.</p></div></div><div id="progressbody"></div></section>
 <section class="page" id="page-plan"><div class="pagetitle"><div><label>STUDENT PLUS</label><h1>Plan &amp; account</h1><p>Notes, resources, flashcard review and the logbook are free. Student Plus adds the AI tools.</p></div></div><div id="planbody" aria-live="polite"></div><div id="aiusage" aria-live="polite"></div><div class="panel"><h2>Account</h2><p>You can sign back in on any device.</p><button class="outline" id="signout">Sign out</button></div></section>
 </main>
-<nav class="tabbar" aria-label="Main"><a href="#home" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a><a href="#learning" data-page="learning" data-also="teeth"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg><span>Notes</span></a><a href="#cards" data-page="cards" data-also="quizzes"><svg class="ico" aria-hidden="true"><use href="#i-cards"/></svg><span>Practise</span></a><a href="#assistant" data-page="assistant"><svg class="ico" aria-hidden="true"><use href="#i-ai"/></svg><span>AI tutor</span></a><a href="#logbook" data-page="logbook"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg><span>Logbook</span></a></nav></div>
+<nav class="tabbar" aria-label="Main"><a href="#home" data-page="home"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span>Home</span></a><a href="#learning" data-page="learning" data-also="teeth anatomy"><svg class="ico" aria-hidden="true"><use href="#i-notes"/></svg><span>Notes</span></a><a href="#cards" data-page="cards" data-also="quizzes"><svg class="ico" aria-hidden="true"><use href="#i-cards"/></svg><span>Practise</span></a><a href="#assistant" data-page="assistant"><svg class="ico" aria-hidden="true"><use href="#i-ai"/></svg><span>AI tutor</span></a><a href="#logbook" data-page="logbook"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg><span>Logbook</span></a></nav></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheettitle" hidden><div class="sheethead"><button class="x" data-act="sheet-close" aria-label="Close">×</button><h2 id="sheettitle" tabindex="-1"></h2></div><div class="sheetscroll"><div id="sheetbody"></div><div id="sheetbusy" role="status"><b id="busytext"></b><p>You can keep this open; nothing is saved until you choose to.</p><div class="skel"></div><div class="skel"></div><div class="skel short"></div><button class="outline" data-act="sheet-cancel">Cancel</button></div></div><div id="sheeterror" role="alert"></div><div class="sheetfoot" id="sheetfoot"></div></div>
 <div class="backdrop" id="modal"><section class="dialog" role="dialog" aria-modal="true" aria-labelledby="modaltitle"><div class="dialoghead"><div><label>PERSONAL CLINICAL PORTFOLIO</label><h2 id="modaltitle">New experience</h2><p>Capture the details while they're fresh.</p></div><button id="close" class="x" aria-label="Close">×</button></div>
 <form id="form"><input type="hidden" id="id">
@@ -91,4 +96,5 @@
 <script src="billing.js"></script>
 <script src="study.js"></script>
 <script src="teeth.js"></script>
+<script src="anatomy.js"></script>
 <script src="app.js"></script></body></html>

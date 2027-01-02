@@ -2,7 +2,9 @@
 
 An installable study app for dental students: clinical logbook, notes, resources, flashcards, quizzes
 and an AI tutor. Plain HTML, CSS and JavaScript in `public/`, with no build step. The 3D teeth are
-drawn by `public/teeth.js` from a table of measurements, so there are no model files.
+drawn by `public/teeth.js` from a table of measurements, so there are no model files. The Anatomy Lab
+(`public/anatomy.js`) pins structures on public-domain plates in `public/anatomy/`; see
+`docs/anatomy-lab.md` before moving a pin or adding a plate.
 
 | Part | Where |
 | --- | --- |
